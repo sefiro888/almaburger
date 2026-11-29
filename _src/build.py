@@ -977,6 +977,8 @@ def main():
     (ROOT / 'negro').mkdir()
     for fname in stubs:
         (ROOT / 'negro' / fname).write_text(redirect(fname), encoding='utf-8')
+    for f in SRC.glob('google*.html'):   # fichero de verificación de Google Search Console
+        shutil.copy(f, ROOT / f.name)
     (ROOT / 'sitemap.xml').write_text(SEO.sitemap(SITE, sm), encoding='utf-8')
     (ROOT / 'robots.txt').write_text(SEO.robots(SITE), encoding='utf-8')
     print('ok')
