@@ -48,7 +48,7 @@ const MENU = {
     P('Patatas bravas', 'A elegir alioli o brava', 8.5, [], 'patatas-bravas'),
     P('Tequeños', 'Con guasacaca', 9.5, [], 'tequenos'),
     P('Aros de cebolla', 'Con salsa ajonesa', 5.5, [], 'aros'),
-    P('Croquetas', 'Chipirones (4 uds.) o de queso azul con cebolla caramelizada (6 uds.)', 6, [], 'croquetas'),
+    P('Croquetas', 'Chipirones (4 uds.), de jamón (4 uds.) o de queso azul con cebolla caramelizada (6 uds.)', 6, [], 'croquetas'),
     P('Alitas picantes', 'Crujientes rebozadas con salsa Buffalo', 12, ['picante', 'pollo'], 'alitas'),
     P('Alitas teriyaki', 'Alitas de pollo glaseadas en salsa teriyaki con sésamo', 14, ['pollo', 'nuevo'], 'alitas-teriyaki'),
     P('Fingers de pollo', 'Picantes con salsa de miel y mostaza', 9.5, ['pollo', 'picante'], 'fingers'),
@@ -148,7 +148,7 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const OPTS = {
   'compartir|Totopos': ['Con guacamole', 'Con salsa cheddar'],
   'compartir|Patatas bravas': ['Con alioli', 'Con brava'],
-  'compartir|Croquetas': ['Chipirones (4 uds.)', 'Queso azul y cebolla caramelizada (6 uds.)'],
+  'compartir|Croquetas': ['Chipirones (4 uds.)', 'Jamón (4 uds.)', 'Queso azul y cebolla caramelizada (6 uds.)'],
   'bocadillos|Tortilla': ['De patata', 'Rellena de chistorra y queso', 'Rellena de panceta y queso', 'Rellena de txaka', 'Rellena de alioli con jamón', 'Rellena de salsa cheddar y panceta'],
   'postres|Helado': ['De turrón', 'De caramelo'],
   'hamburguesas|Gordi Deluxe': ['Normal', 'Versión vegetariana'],
@@ -493,7 +493,7 @@ if (hv && matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-m
 }
 
 /* ---------- Ficha del plato (ventana con la foto completa) ---------- */
-const AI_SLUGS = new Set(['la-basica', 'la-diabla', 'tequenos', 'alitas', 'ensalada', 'panceta', 'hot-clasica', 'hot-quesuda', 'hot-picantona', 'tarta-pistacha', 'tarta-ferrero', 'coulant', 'crepe']);
+const AI_SLUGS = new Set(['la-basica', 'la-diabla', 'tequenos', 'alitas', 'panceta', 'hot-clasica', 'hot-quesuda', 'hot-picantona', 'tarta-pistacha', 'tarta-ferrero', 'coulant', 'crepe']);
 const dm = document.createElement('div'); dm.className = 'modal dish'; dm.id = 'dishModal';
 dm.innerHTML = TRH(`<div class="dish__box" role="dialog" aria-modal="true" aria-labelledby="dishT">
   <button class="modal__x" type="button" aria-label="Cerrar">✕</button>

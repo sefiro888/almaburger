@@ -588,7 +588,7 @@ JS.update({
     'Con mayonesa de trufa y parmesano': 'Trufa-maionesarekin eta parmesanoarekin',
     'Patatas bravas': 'Patata brabak', 'A elegir alioli o brava': 'Aliolia edo brava saltsa, aukeran',
     'Con guasacaca': 'Guasacacarekin', 'Aros de cebolla': 'Tipula-eraztunak', 'Con salsa ajonesa': 'Ajonesa saltsarekin',
-    'Croquetas': 'Kroketak', 'Chipirones (4 uds.) o de queso azul con cebolla caramelizada (6 uds.)': 'Txipiroiak (4 ale) edo gazta urdina tipula karamelizatuarekin (6 ale)',
+    'Croquetas': 'Kroketak', 'Chipirones (4 uds.), de jamón (4 uds.) o de queso azul con cebolla caramelizada (6 uds.)': 'Txipiroiak (4 ale), urdaiazpikoa (4 ale) edo gazta urdina tipula karamelizatuarekin (6 ale)', 'Jamón (4 uds.)': 'Urdaiazpikoa (4 ale)',
     'Alitas picantes': 'Hegaltxo pikanteak', 'Crujientes rebozadas con salsa Buffalo': 'Kurruskariak, arraultzaztatuak, Buffalo saltsarekin',
     'Fingers de pollo': 'Oilasko-fingerrak', 'Picantes con salsa de miel y mostaza': 'Pikanteak, ezti eta ziape saltsarekin',
     'Ensalada': 'Entsalada', 'De tomate, rúcula, burrata, pesto y mermelada de tomate': 'Tomatea, errukula, burrata, pestoa eta tomate-marmelada',
