@@ -14,7 +14,7 @@ def _page(body):
 def aviso(L):
     t, nif, dom, mail, tel = _v(L, 'titular', 'Nombre y apellidos o razón social'), _v(L, 'nif', 'NIF / CIF'), _v(L, 'domicilio', 'Domicilio'), _v(L, 'email', 'Email de contacto'), _v(L, 'telefono', 'Teléfono')
     reg = (L.get('registro') or '').strip()
-    reg_li = f'<li><b>Datos registrales:</b> {reg}</li>' if reg else '<li><b>Datos registrales:</b> <mark class="ph">[solo si es sociedad: Registro Mercantil de Gipuzkoa, tomo, folio y hoja]</mark></li>'
+    reg_li = f'<li><b>Datos registrales:</b> {reg}</li>' if reg else ''  # una comunidad de bienes no se inscribe en el Registro Mercantil
     dominio = _v(L, 'dominio', 'dominio')
     return _page(f'''
 <p class="legal__date">Última actualización: {_v(L, 'fecha', 'fecha')}</p>
@@ -75,7 +75,7 @@ def privacidad(L):
 <li><b>Plataforma de pedidos Ágora:</b> trata los datos de los pedidos online por cuenta del restaurante, como encargado del tratamiento.</li>
 <li><b>WhatsApp (Meta):</b> si nos escribes por WhatsApp, el servicio lo presta WhatsApp Ireland Ltd. con su propia política de privacidad.</li>
 <li><b>Instagram y TikTok:</b> si visitas o interactúas con nuestros perfiles, se aplican las políticas de esas redes.</li>
-<li><b>Alojamiento de la web:</b> <mark class="ph">[proveedor de alojamiento definitivo]</mark>. Si el proveedor está fuera de la UE, la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</li>
+<li><b>Alojamiento de la web:</b> GitHub Pages (GitHub, Inc., con sede en EE. UU.). Si el proveedor está fuera de la UE, la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</li>
 <li><b>Administraciones públicas</b>, cuando la ley nos obligue (por ejemplo, Hacienda).</li>
 </ul>
 

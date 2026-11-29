@@ -115,6 +115,6 @@ Lista de dudas que el usuario tiene que preguntar a la dueña. Entre paréntesis
 
 Ya resuelto (20/11): el **horario** (local abierto todo el día, cocina por tramos); las **alitas teriyaki** (14,00 €, son otro tipo de alitas y conviven con las picantes); el precio de la **ensalada de salmón** (14,50 €); el **matcha de mango**, que son dos: el normal a 5,20 € y el «con crema» a 6,00 € (la foto es la del de crema); y la descripción de la ensalada, que se queda como está.
 
-1. **Datos legales** para el Aviso legal y la Privacidad: titular, NIF, email y datos del registro. (En la web: marcados en amarillo como pendientes.)
+1. ~~**Datos legales**~~ Resuelto (29/11): titular Lidia Moreno San Juan y Otra CB (comunidad de bienes), NIF E27546084 y email de contacto; sin datos del Registro Mercantil (no aplica a una CB). Alojamiento puesto como GitHub Pages: cambiarlo en `_src/legal.py` si la web se mueve de proveedor.
 2. **Eduardo**: una foto suya y su plato o bebida favorita. (En la web: ilustración y sin favorito.)
 3. **Frases de Maddi, Jefferson y Jesús** para su ficha del equipo. (En la web: su ficha sale sin frase.)
