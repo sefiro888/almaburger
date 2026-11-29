@@ -47,23 +47,54 @@ def _hm(h):
     return f'{int(h):02d}:{"30" if h % 1 else "00"}'
 
 
-def menu_sections(src):
-    """[(clave, título, [(grupo|None, nombre, descripción, precio, etiquetas)])] leído de `const MENU` de app.js."""
+def kitchen_hours(src):
+    """Horario de cocina, de `const HOURS` de app.js: {día: [(abre, cierra), ...]}."""
+    m = re.search(r'const HOURS = \{(.*?)\};', _app_js(src), re.S)
+    out = {}
+    for d, body in re.findall(r'(\d):\s*\[(\[.*?\])\]', m.group(1)):
+        out[int(d)] = [(float(a), float(b)) for a, b in re.findall(r'\[([\d.]+),\s*([\d.]+)\]', body)]
+    return out
+
+
+def menu_full(src):
+    """La carta completa leída de `const MENU` de app.js:
+    [{key, label, note, groups: [{g, note, items: [{n, d, p, t, i}]}]}]  (sin grupos: un solo grupo con g=None)."""
     js = _app_js(src)
     block = js[js.index('const MENU = {'):]
     block = block[:block.index('\n};')]
-    tok = re.compile(r"^  (\w+): \{ label: '((?:[^'\\]|\\.)*)'|\{ g: '((?:[^'\\]|\\.)*)'"
-                     r"|P\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)',\s*([0-9.]+)(?:,\s*\[([^\]]*)\])?", re.M)
+    q = r"'((?:[^'\\]|\\.)*)'"
+    tok = re.compile(r"^  (\w+): \{ label: " + q + r"|\{ g: " + q + r"|note: " + q +
+                     r"|P\(" + q + r",\s*" + q + r",\s*([0-9.]+|null)(?:,\s*\[([^\]]*)\])?(?:,\s*" + q + r")?\)", re.M)
     out, cur, grp = [], None, None
-    un = lambda s: s.replace("\\'", "'")
+    un = lambda x: x.replace("\\'", "'")
     for m in tok.finditer(block):
         if m.group(1):
-            cur = (m.group(1), un(m.group(2)), []); out.append(cur); grp = None
-        elif m.group(3):
-            grp = un(m.group(3))
-        elif m.group(4) is not None and cur:
-            tags = re.findall(r"'([^']+)'", m.group(7) or '')
-            cur[2].append((grp, un(m.group(4)), un(m.group(5)), float(m.group(6)), tags))
+            cur = {'key': m.group(1), 'label': un(m.group(2)), 'note': None, 'groups': [], 'flat': True}
+            out.append(cur); grp = None
+        elif m.group(3) is not None and cur is not None:
+            grp = {'g': un(m.group(3)), 'note': None, 'items': []}
+            cur['groups'].append(grp); cur['flat'] = False
+        elif m.group(4) is not None and cur is not None:
+            if grp is not None and grp['items']:
+                grp['note'] = un(m.group(4))
+            elif grp is None and not cur['groups']:
+                cur['note'] = un(m.group(4))
+        elif m.group(5) is not None and cur is not None:
+            if grp is None:
+                grp = {'g': None, 'note': None, 'items': []}
+                cur['groups'].append(grp)
+            price = None if m.group(7) == 'null' else float(m.group(7))
+            grp['items'].append({'n': un(m.group(5)), 'd': un(m.group(6)), 'p': price,
+                                 't': re.findall(r"'([^']+)'", m.group(8) or ''), 'i': un(m.group(9) or '')})
+    return out
+
+
+def menu_sections(src):
+    """[(clave, título, [(grupo|None, nombre, descripción, precio, etiquetas)])]: lo que necesitan los datos estructurados."""
+    out = []
+    for c in menu_full(src):
+        items = [(g['g'] if not c['flat'] else None, it['n'], it['d'], it['p'], it['t']) for g in c['groups'] for it in g['items']]
+        out.append((c['key'], c['label'], items))
     return out
 
 
@@ -81,7 +112,9 @@ def _menu_node(url, name, sections, tr, lang):
         for g, its in groups.items():
             mi = []
             for n, d, p, tags in its:
-                node = {'@type': 'MenuItem', 'name': n, 'offers': _price(p)}
+                node = {'@type': 'MenuItem', 'name': n}
+                if p is not None:
+                    node['offers'] = _price(p)
                 if d:
                     node['description'] = tr(d)
                 if 'veg' in tags:

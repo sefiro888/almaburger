@@ -38,6 +38,7 @@ Imprime `ok` al terminar. Después hay que commitear tanto `_src/` como las carp
 | `config.json` | Enlace de pedidos de Ágora (`agora_url`), URL pública (`site_url`) y datos legales del titular. |
 | `img/` | Imágenes comunes. `themes/negro/img/` añade el logo en tinta negra. |
 | `imgopt.py` | Lo llama el build: genera los WebP y pone ancho y alto en los `<img>`. Usa `_cache/`. |
+| `prerender.py` | Escribe en el HTML la carta, los destacados y los horarios (lo mismo que pinta `app.js`), para buscadores sin JavaScript. **Si cambias el aspecto de las tarjetas o la carta en `app.js` (`card`, `render`), cámbialo también aquí.** `app.js` no repinta lo que ya viene escrito (`data-pre="1"`). |
 | `seo.py` | SEO: datos estructurados (JSON-LD), `sitemap.xml` y `robots.txt`. Detalles y pasos de Search Console en `SEO.md`. |
 | `make_share.py`, `make_theme_assets.py`, `legal.py`, `update_instagram.py` | Utilidades: imagen para compartir, generar el logo, textos legales, actualizar `data/instagram.json`. |
 

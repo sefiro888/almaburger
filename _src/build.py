@@ -113,6 +113,7 @@ CART = f'''<aside class="cart" id="cart" aria-hidden="true" aria-label="Mi pedid
 
 
 import re as _re, html as _html
+import prerender as PRE
 CFG = json.loads((SRC / 'config.json').read_text(encoding='utf-8')) if (SRC / 'config.json').exists() else {}
 DEMO = os.environ.get('ALMA_DEMO') == '1'
 import importlib.util as _ilu
@@ -357,7 +358,7 @@ def home():
   <div class="wrap">
     <div class="sec__head"><div><p class="kicker reveal">Hamburguesas · lo más pedido</p><h2 class="sec__title reveal">Para empezar <em>fuerte</em></h2></div>
       <a class="btn btn--solid reveal" href="carta.html">Todas las hamburguesas →</a></div>
-    <div class="rail" id="featured"></div>
+    <div class="rail" id="featured" data-pre="1">__PREFEAT__</div>
   </div>
 </section>
 
@@ -365,7 +366,7 @@ def home():
   <div class="wrap">
     <div class="sec__head"><div><p class="kicker reveal">Desayunos · hasta las 12:00</p><h2 class="sec__title reveal">Desayunos <em>con pasión</em></h2></div>
       <a class="btn btn--solid reveal" href="desayunos.html">Todos los desayunos →</a></div>
-    <div class="rail" id="featuredB"></div>
+    <div class="rail" id="featuredB" data-pre="1">__PREFEATB__</div>
   </div>
 </section>
 
@@ -636,9 +637,11 @@ def carta():
       <button class="btn btn--cream btn--sm" type="button" data-quiz>¿Qué burger eres?</button>
       <button class="btn btn--cream btn--sm" type="button" data-surprise>Sorpréndeme</button>
     </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Categorías de la carta"></div>
-    <div class="chips" id="chips" aria-label="Filtros"></div>
-    <div id="menu" class="menu" data-mode="all" aria-live="polite"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Categorías de la carta">__PRETABS_ALL__</div>
+    <div class="chips" id="chips" aria-label="Filtros">__PRECHIPS_ALL__</div>
+    <div id="menu" class="menu" data-mode="all" data-pre="1" aria-live="polite">__PREMENU_ALL__</div>
+    __PREGUARD__
+    __PRENOSCRIPT__
     <p class="carta__note">Suplemento por cada ingrediente extra. Consulta nuestra <b>carta de alérgenos</b> al personal. Algunas imágenes son ilustrativas.</p>
   </div>
 </section>'''
@@ -660,7 +663,7 @@ def desayunos():
 <section class="sec sec--band">
   <div class="wrap">
     <div class="sec__head"><div><p class="kicker reveal">Los favoritos</p><h2 class="sec__title reveal">Desayunos <em>con pasión</em></h2></div></div>
-    <div class="rail" id="featuredB"></div>
+    <div class="rail" id="featuredB" data-pre="1">__PREFEATB__</div>
   </div>
 </section>
 <section class="sec sec--dark" style="padding-top:34px" id="menu-desayunos">
@@ -668,9 +671,9 @@ def desayunos():
     <div class="carta__head reveal"><h2 class="sec__title" style="margin:0">La carta de <em>desayunos</em></h2>
       <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Busca: matcha, croissant, salmón…" aria-label="Buscar en desayunos" autocomplete="off"></label></div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Secciones de desayuno"></div>
-    <div class="chips" id="chips" aria-label="Filtros"></div>
-    <div id="menu" class="menu" data-mode="desayunos" aria-live="polite"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Secciones de desayuno">__PRETABS_DES__</div>
+    <div class="chips" id="chips" aria-label="Filtros">__PRECHIPS_DES__</div>
+    <div id="menu" class="menu" data-mode="desayunos" data-pre="1" aria-live="polite">__PREMENU_DES__</div>
     <p class="carta__note">Desayunos de lunes a viernes de 8:00 a 12:00, y sábado y domingo de 9:00 a 12:00. Consulta nuestra <b>carta de alérgenos</b> al personal.</p>
   </div>
 </section>'''
@@ -763,10 +766,10 @@ def visitanos():
         <a class="btn btn--line" href="https://wa.me/34747486092" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <h3 class="h reveal" id="horario">Horario del local <small id="todayLabel" style="font-weight:500;opacity:.7;font-size:.9rem;margin-left:8px"></small></h3>
-      <ul class="hours reveal" id="hours"></ul>
+      <ul class="hours reveal" id="hours">__PREHOURS__</ul>
       <p class="fine">La hora de cierre puede variar según el día. Si vienes tarde, llámanos o escríbenos antes.</p>
       <h3 class="h reveal" id="cocina">Horario de cocina</h3>
-      <ul class="hours reveal" id="kitchen"></ul>
+      <ul class="hours reveal" id="kitchen">__PREKITCHEN__</ul>
       <h3 class="h reveal" id="reparto">Reparto a domicilio</h3>
       <ul class="hours reveal"><li><span>Miércoles, jueves y domingo</span><span>19:30 – 23:00</span></li><li><span>Viernes y sábado</span><span>19:30 – 23:30</span></li><li><span>Lunes y martes</span><span>Sin reparto</span></li></ul>
       <p class="fine">Los desayunos no tienen reparto. De momento, los pedidos online se pagan en el local.</p>
@@ -938,6 +941,7 @@ def main():
                     .replace('__LANGFROM__', 'ES' if lang == 'es' else 'EU').replace('__LANGTXT__', 'EU' if lang == 'es' else 'ES'))
             if lang == 'eu':
                 html = to_eu(html)
+            html = PRE.fill(html, SRC, (lambda x: x) if lang == 'es' else (lambda x: EUD.JS.get(x) or x), PRE.Carta(SRC, (lambda x: x) if lang == 'es' else (lambda x: EUD.JS.get(x) or x)))
             m = _re.search(r'<title>(.*?)</title>', html); dm = _re.search(r'<meta name="description" content="([^"]*)">', html)
             url = curl(fname)
             og = og_block(m.group(1), dm.group(1), url, SITE + 'img/share.jpg')

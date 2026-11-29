@@ -198,7 +198,10 @@ if (menuEl) {
     return state.q ? norm(i.n + ' ' + i.dn + ' ' + i.d + ' ' + i.t.join(' ') + ' ' + i.t.map(t => TAGLABEL[t] || '').join(' ')).includes(norm(state.q)) : true;
   };
   const filters = mode === 'desayunos' ? ['dulce', 'veg'] : FILTERS;
+  // La carta inicial ya viene escrita en el HTML (build.py / prerender.py): no se repinta para no repetir la animación.
+  let pre = menuEl.dataset.pre === '1' && !state.q && state.tab === (mode === 'desayunos' ? 'todo' : 'hamburguesas');
   const render = () => {
+    if (pre) { pre = false; menuEl.removeAttribute('data-pre'); dispatchEvent(new Event('menu-render')); return; }
     tabsEl.innerHTML = tabList.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${!state.q && k === state.tab}">${esc(l)}${catCount[k] ? `<small>${catCount[k]}</small>` : ''}</button>`).join('');
     chipsEl.innerHTML = filters.map(f => `<button class="chip" data-f="${f}" aria-pressed="${state.filters.has(f)}">${TAGLABEL[f]}</button>`).join('');
     let html = '', n = 0;
@@ -231,8 +234,8 @@ if (menuEl) {
 /* ---------- Destacados ---------- */
 const feat = $('#featured');
 const featB = $('#featuredB');
-if (featB) featB.innerHTML = ['Salmón y mascarpone', 'Pancakes de Ferrero', 'Pancakes de Nutella', 'Matcha goloso'].map((n, k) => { const it = allItems.find(i => i.n === n && i.cat === 'desayunos'); return it ? card(it, k) : ''; }).join('');
-if (feat) feat.innerHTML = ['La Reinita', 'La Puerquita', 'Doble Dosis', 'La Dori', 'La Triplona', 'Gordi Deluxe', 'Patatas trufadas']
+if (featB && featB.dataset.pre !== '1') featB.innerHTML = ['Salmón y mascarpone', 'Pancakes de Ferrero', 'Pancakes de Nutella', 'Matcha goloso'].map((n, k) => { const it = allItems.find(i => i.n === n && i.cat === 'desayunos'); return it ? card(it, k) : ''; }).join('');
+if (feat && feat.dataset.pre !== '1') feat.innerHTML = ['La Reinita', 'La Puerquita', 'Doble Dosis', 'La Dori', 'La Triplona', 'Gordi Deluxe', 'Patatas trufadas']
   .map((n, k) => card(allItems.find(i => i.n === n), k)).join('');
 
 /* ---------- Contadores ---------- */
