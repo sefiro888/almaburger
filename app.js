@@ -493,7 +493,7 @@ if (hv && matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-m
 }
 
 /* ---------- Ficha del plato (ventana con la foto completa) ---------- */
-const AI_SLUGS = new Set(['la-basica', 'la-golosa', 'la-diabla', 'tequenos', 'alitas', 'ensalada', 'panceta', 'hot-clasica', 'hot-gordita', 'hot-quesuda', 'hot-picantona', 'tarta-pistacha', 'tarta-ferrero', 'coulant', 'crepe']);
+const AI_SLUGS = new Set(['la-basica', 'la-diabla', 'tequenos', 'alitas', 'ensalada', 'panceta', 'hot-clasica', 'hot-quesuda', 'hot-picantona', 'tarta-pistacha', 'tarta-ferrero', 'coulant', 'crepe']);
 const dm = document.createElement('div'); dm.className = 'modal dish'; dm.id = 'dishModal';
 dm.innerHTML = TRH(`<div class="dish__box" role="dialog" aria-modal="true" aria-labelledby="dishT">
   <button class="modal__x" type="button" aria-label="Cerrar">✕</button>
