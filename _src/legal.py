@@ -97,14 +97,14 @@ def cookies(L):
 <p class="legal__lead"><b>Cookies, las justas.</b> Esta web no usa cookies de publicidad ni de análisis, y no te sigue por internet. Solo guarda en tu navegador tus preferencias, y carga el mapa si tú lo aceptas.</p>
 
 <h2>1. Qué son</h2>
-<p>Las cookies y el almacenamiento local son pequeños datos que una web guarda en tu navegador para recordar cosas, como tu pedido o el color con el que prefieres ver la web.</p>
+<p>Las cookies y el almacenamiento local son pequeños datos que una web guarda en tu navegador para recordar cosas, como tu pedido o el idioma en el que prefieres ver la web.</p>
 
 <h2>2. Lo que guarda esta web</h2>
 <p>Todo es propio, se queda en tu navegador y nunca se envía a nadie. Al ser técnico o elegido por ti, no necesita tu consentimiento (artículo 22.2 de la LSSI-CE).</p>
 <div class="legal__tbl"><table>
 <thead><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th><th>Duración</th></tr></thead>
 <tbody>
-<tr><td><code>alma-color</code></td><td>Preferencia</td><td>Recordar si ves la web en azul o en negro</td><td>Hasta que lo borres</td></tr>
+<tr><td><code>alma-lang</code></td><td>Preferencia</td><td>Recordar si ves la web en castellano o en euskera</td><td>Hasta que lo borres</td></tr>
 {'' if L.get('_agora') else '''<tr><td><code>alma-cart2</code></td><td>Técnica</td><td>Guardar los platos de tu pedido mientras navegas</td><td>Hasta que lo vacíes o lo borres</td></tr>
 <tr><td><code>alma-cust</code></td><td>Técnica</td><td>Recordar tu nombre, teléfono y dirección para tu próximo pedido por WhatsApp</td><td>Hasta que lo borres</td></tr>'''}
 <tr><td><code>alma-mascota</code></td><td>Preferencia</td><td>Recordar si has silenciado a la mascota</td><td>Hasta que lo borres</td></tr>

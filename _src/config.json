@@ -1,6 +1,9 @@
 {
   "site_url": "https://almaburgers.com/",
   "_ayuda_site": "Dirección pública de la web (con / al final). Se usa para la vista previa al compartir. Cuando esté en su dominio: https://almaburgers.com/",
+  "_ayuda_google": "Búsquedas en Google: pega aquí el código que da Search Console (método «Etiqueta HTML», solo el valor de content) y vuelve a generar. Si verificas por DNS, déjalo vacío.",
+  "google_site_verification": "",
+  "bing_site_verification": "",
   "agora_url": "https://smartmenu.agorapos.com/?id=a5b87j3v&workplaceId=dae15wtg",
   "_ayuda": "Pega aquí el enlace de pedidos de Ágora (Delivery / Take Away) entre las comillas y ejecuta: python _src/build.py. Si está vacío, la web usa WhatsApp y Just Eat como hasta ahora.",
   "legal": {

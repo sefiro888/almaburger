@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# páginas de trabajo o antiguas que no deben salir en Google
+Disallow: /_src/
+Disallow: /_video/
+Disallow: /_revisar_ilustraciones/
+
+Sitemap: https://almaburgers.com/sitemap.xml

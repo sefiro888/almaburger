@@ -35,8 +35,6 @@ TXT = {
     'Instagram @almaburgers': 'Instagram @almaburgers',
     '¿Desayuno o <em>hamburguesa</em>?': 'Gosaria ala <em>hanburgesa</em>?',
     'Ver la carta': 'Ikusi karta',
-    'Ver la web en azul': 'Ikusi webgunea urdinez',
-    'Ver la web en negro': 'Ikusi webgunea beltzez',
     'Aviso legal': 'Lege oharra',
     'Privacidad': 'Pribatutasuna',
     'Cookies': 'Cookieak',
@@ -466,9 +464,67 @@ ATTR = {
 # prefijos de atributos con una parte variable
 ATTR_PREFIX = {'Ver en Instagram: ': 'Ikusi Instagramen: ', 'Sticker de la mascota: ': 'Maskotaren stickerra: '}
 
+# ---------------------------------------------------------------- SEO (títulos, descripciones, portada, preguntas frecuentes)
+TXT.update({
+    'Hamburguesas y desayunos en Ordizia · Alma Burger': 'Hanburgesak eta gosariak Ordizian · Alma Burger',
+    'Nuestra historia y equipo · Alma Burger Ordizia': 'Gure istorioa eta taldea · Alma Burger Ordizia',
+    'Carta de hamburguesas en Ordizia · Alma Burger': 'Hanburgesen karta Ordizian · Alma Burger',
+    'Desayunos y brunch en Ordizia · Alma Burger': 'Gosariak eta brunch-a Ordizian · Alma Burger',
+    'Fotos de hamburguesas y desayunos · Alma Burger Ordizia': 'Hanburgesen eta gosarien argazkiak · Alma Burger Ordizia',
+    'Horario, cómo llegar y contacto · Alma Burger Ordizia': 'Ordutegia, nola iritsi eta harremana · Alma Burger Ordizia',
+    'Alma Burger: hamburguesas y desayunos en Ordizia': 'Alma Burger: hanburgesak eta gosariak Ordizian',
+    'Hamburguesas y desayunos en Ordizia': 'Hanburgesak eta gosariak Ordizian',
+    '¿Buscas dónde comer <em>en Ordizia</em>?': 'Non jan bila <em>Ordizian</em>?',
+    'Alma Burger es una hamburguesería y cafetería de desayunos en pleno centro de Ordizia, en Kale Nagusia 42, en el corazón del Goierri (Gipuzkoa). Hacemos smash burgers de recetas propias con carne jugosa, cheddar fundido y nuestras salsas, además de picoteo para compartir, bocadillos, hot dogs y tartas de queso.':
+        'Alma Burger hanburgesategia eta gosarietarako kafetegia da, Ordizia erdian, Kale Nagusia 42an, Goierriko bihotzean (Gipuzkoa). Berariazko errezetetako smash hanburgesak egiten ditugu, haragi gozoarekin, cheddar urtuarekin eta gure saltsekin, eta baita partekatzeko pikoteoa, bokatak, hot dogak eta gazta-tartak ere.',
+    'Por la mañana somos el sitio para desayunar en Ordizia: tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha y zumos hasta las 12:00. A mediodía y por la noche, hamburguesas. Puedes pedir online para recoger en el local o a domicilio.':
+        'Goizean Ordizian gosaltzeko lekua gara: benetako toppingak dituzten txigorkiak, pancakeak, bolak, kruasanak, kalitate bereziko kafea, matcha eta zumuak 12:00ak arte. Eguerdian eta gauean, hanburgesak. Online egin dezakezu eskaera, lokalean jasotzeko edo etxera.',
+    'Ver la carta de hamburguesas': 'Ikusi hanburgesen karta',
+    'Ver los desayunos': 'Ikusi gosariak',
+    'Horario y cómo llegar': 'Ordutegia eta nola iritsi',
+    '¿Dónde comer una buena hamburguesa en Ordizia?': 'Non jan hanburgesa on bat Ordizian?',
+    'En Alma Burger, en Kale Nagusia 42. Hacemos smash burgers de recetas propias, como La Reinita, La Cabrona o Doble Dosis, con carne jugosa y queso cheddar fundido. La carta completa está en esta web.':
+        'Alma Burger-en, Kale Nagusia 42an. Berariazko errezetetako smash hanburgesak egiten ditugu, hala nola La Reinita, La Cabrona edo Doble Dosis, haragi gozoarekin eta cheddar urtuarekin. Karta osoa web honetan duzu.',
+    '¿Dónde desayunar en Ordizia?': 'Non gosaldu Ordizian?',
+    'En Alma Burger servimos desayunos hasta las 12:00: de lunes a viernes desde las 8:00, y sábados y domingos desde las 9:00. Tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha y zumos.':
+        'Alma Burger-en gosariak 12:00ak arte ematen ditugu: astelehenetik ostiralera 8:00etatik aurrera, eta larunbat eta igandeetan 9:00etatik aurrera. Benetako toppingak dituzten txigorkiak, pancakeak, bolak, kruasanak, kalitate bereziko kafea, matcha eta zumuak.',
+    '¿Cuál es el horario de Alma Burger?': 'Zein da Alma Burger-en ordutegia?',
+    'El local abre de lunes a jueves de 8:00 a 23:00, el viernes de 8:00 a 24:00, el sábado de 9:00 a 24:00 y el domingo de 9:00 a 23:30. La cocina tiene sus propios tramos: de 8:00 (9:00 sábado y domingo) a 15:30 y de 19:30 al cierre de la noche. Los lunes y martes solo hay desayunos, de 8:00 a 12:00.':
+        'Lokala astelehenetik ostegunera 8:00etatik 23:00etara dago irekita, ostiralean 8:00etatik 24:00etara, larunbatean 9:00etatik 24:00etara eta igandean 9:00etatik 23:30era. Sukaldeak bere tarteak ditu: 8:00etatik (larunbat eta igandeetan 9:00etatik) 15:30era eta 19:30etik gaueko itxierara. Astelehen eta asteartetan gosariak bakarrik daude, 8:00etatik 12:00ra.',
+    '¿Dónde está Alma Burger?': 'Non dago Alma Burger?',
+    'En Kale Nagusia 42, 20240 Ordizia (Gipuzkoa), en pleno centro. Puedes llamarnos al 747 48 60 92 o escribirnos por WhatsApp.':
+        'Kale Nagusia 42an, 20240 Ordizia (Gipuzkoa), erdi-erdian. 747 48 60 92 telefonora deitu dezakezu edo WhatsAppez idatzi.',
+    '¿Se puede pedir para llevar o a domicilio?': 'Eskatu al daiteke eramateko edo etxera?',
+    'Sí. Puedes hacer tu pedido online para recogerlo en el local o para que te lo llevemos a casa por la noche. Los desayunos no tienen reparto.':
+        'Bai. Online egin dezakezu eskaera, lokalean jasotzeko edo gauez etxera eramateko. Gosariek ez dute banaketarik.',
+    '¿Tenéis opciones vegetarianas y menú infantil?': 'Aukera begetarianorik eta haurrentzako menurik baduzue?',
+    'Sí: la Gordi Deluxe tiene opción vegetariana, además de ensalada con burrata, tortilla de patata y varias tostadas. El menú infantil cuesta 9,00 € e incluye patatas y croquetas.':
+        'Bai: Gordi Deluxe-k aukera begetariana du, eta baita burrata entsalada, patata-tortilla eta hainbat txigorki ere. Haurrentzako menuak 9,00 € balio du eta patatak eta kroketak ditu.',
+})
+ATTR.update({
+    'Alma Burger, en Kale Nagusia 42 (Ordizia): smash burgers de recetas propias, desayunos con tostadas, pancakes y matcha, café de especialidad y postres. Pide online.':
+        'Alma Burger, Kale Nagusia 42an (Ordizia): berariazko errezetetako smash hanburgesak, gosariak txigorkiekin, pancakeekin eta matcharekin, kalitate bereziko kafea eta postreak. Egin eskaera online.',
+    'No es solo comida. Es ALMA. La historia de Alma Burger en Ordizia: nuestras raíces, nuestra familia y el equipo que prepara hamburguesas y desayunos con identidad propia.':
+        'Ez da janari hutsa. ALMA da. Alma Burger-en istorioa Ordizian: gure sustraiak, gure familia eta nortasun propioko hanburgesak eta gosariak prestatzen dituen taldea.',
+    'Carta de Alma Burger en Ordizia: smash burgers de recetas propias, picoteo para compartir, bocadillos, hot dogs, tartas de queso y menú infantil. Pide online.':
+        'Alma Burger-en karta Ordizian: berariazko errezetetako smash hanburgesak, partekatzeko pikoteoa, bokatak, hot dogak, gazta-tartak eta haurrentzako menua. Egin eskaera online.',
+    'Desayunos en Ordizia hasta las 12:00: tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha, zumos y smoothies.':
+        'Gosariak Ordizian 12:00ak arte: benetako toppingak dituzten txigorkiak, pancakeak, bolak, kruasanak, kalitate bereziko kafea, matcha, zumuak eta smoothieak.',
+    'Las mejores fotos de los platos de Alma Burger en Ordizia: smash burgers, picoteo, desayunos, matcha y postres.':
+        'Alma Burger-en platerik onenen argazkiak Ordizian: smash hanburgesak, pikoteoa, gosariak, matcha eta postreak.',
+    'Alma Burger está en Kale Nagusia 42, Ordizia (Gipuzkoa). Horario del local y de la cocina, mapa, teléfono 747 48 60 92, WhatsApp y reparto a domicilio.':
+        'Alma Burger Kale Nagusia 42an dago, Ordizian (Gipuzkoa). Lokalaren eta sukaldearen ordutegia, mapa, 747 48 60 92 telefonoa, WhatsApp eta etxeko banaketa.',
+})
+# solo para los datos estructurados (no se ven en la página ni viajan en eu.js)
+SEO_EU = {
+    'Carta de hamburguesas y platos': 'Hanburgesen eta platerren karta',
+    'Carta de desayunos y bebidas': 'Gosarien eta edarien karta',
+    'Hamburguesería y cafetería de desayunos en Ordizia (Gipuzkoa): smash burgers de recetas propias, tostadas, pancakes, bowls, café de especialidad, matcha y postres.':
+        'Hanburgesategia eta gosarietarako kafetegia Ordizian (Gipuzkoa): berariazko errezetetako smash hanburgesak, txigorkiak, pancakeak, bolak, kalitate bereziko kafea, matcha eta postreak.',
+}
+
 # trozos que no son un texto completo entre etiquetas
 RAW = [
-    (' · Demo de diseño web</p>', ' · Web-diseinuaren demoa</p>'),
     ('> Alma Burger · Consulta nuestra carta de alérgenos al personal</p>', '> Alma Burger · Eskatu langileei alergenoen karta</p>'),
     ('>¿Quieres trabajar con nosotros? Escríbenos por <a ', '>Gurekin lan egin nahi duzu? Idatzi iezaguzu <a '),
     ('>WhatsApp</a> o pásate por el local.</p>', '>WhatsAppez</a> edo pasa zaitez lokaletik.</p>'),

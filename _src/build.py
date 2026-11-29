@@ -1,19 +1,15 @@
 """Genera las dos versiones de la web (multipágina) a partir de la misma base.
-   python _src/build.py  ->  opcion-1-color/  y  opcion-2-fiel-logo/  (+ index.html selector en la raíz)"""
+   python _src/build.py  ->  la web en la raíz (negro y crema) + redirecciones en negro/ para los enlaces antiguos"""
 import shutil, pathlib, json, os, subprocess
 
 SRC = pathlib.Path(__file__).parent
 ROOT = SRC.parent
-THEMES = {
-    'opcion-1-color':     dict(css='theme-color.css', name='Opción 1 · Color', other='opcion-2-fiel-logo', tcolor='#1a00ad'),
-    'opcion-2-fiel-logo': dict(css='theme-fiel.css',  name='Opción 2 · Fiel al logo', other='opcion-1-color', tcolor='#0b0b0b'),
-}
 PAGES = [('el-alma.html', 'El alma', 'alma'), ('carta.html', 'Hamburguesas', 'carta'), ('desayunos.html', 'Desayunos', 'desayunos'),
          ('galeria.html', 'Galería', 'galeria'), ('visitanos.html', 'Visítanos', 'visitanos')]
 JE = 'https://www.just-eat.es/restaurants-alma-burger-ordizia/menu'
 import hashlib
 # versión para evitar la caché: cambia solo si cambian los estilos o el JS
-VER = hashlib.md5(b''.join((SRC / f).read_bytes() for f in ('app.js', 'base.css', 'pedido-v2.css', 'theme-fiel.css', 'theme-navy.css'))).hexdigest()[:8]
+VER = hashlib.md5(b''.join((SRC / f).read_bytes() for f in ('app.js', 'base.css', 'pedido-v2.css', 'theme-fiel.css'))).hexdigest()[:8]
 
 
 def rig(w=150, extra=''):
@@ -74,7 +70,7 @@ FOOT = f'''<footer class="foot">
       <li><a href="https://wa.me/34747486092" target="_blank" rel="noopener">WhatsApp</a></li>
       <li><a href="https://www.instagram.com/almaburgers/" target="_blank" rel="noopener">Instagram @almaburgers</a></li></ul></div>
   </div>
-  <div class="foot__row"><p>© <span class="yr"></span> Alma Burger · Consulta nuestra carta de alérgenos al personal</p><p><a href="__SWAP__">__SWAPNAME__</a> · Demo de diseño web</p></div>
+  <div class="foot__row"><p>© <span class="yr"></span> Alma Burger · Consulta nuestra carta de alérgenos al personal</p></div>
   <nav class="foot__legal" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><button type="button" class="lnk" data-cookies>Configurar cookies</button></nav>
 </footer>'''
 
@@ -116,13 +112,14 @@ CART = f'''<aside class="cart" id="cart" aria-hidden="true" aria-label="Mi pedid
 
 
 
-import re as _re
+import re as _re, html as _html
 CFG = json.loads((SRC / 'config.json').read_text(encoding='utf-8')) if (SRC / 'config.json').exists() else {}
 DEMO = os.environ.get('ALMA_DEMO') == '1'
 import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location('legal', SRC / 'legal.py'); LEGAL = _ilu.module_from_spec(_spec); _spec.loader.exec_module(LEGAL)
 AGORA = 'simulacion.html' if DEMO else (CFG.get('agora_url') or '').strip()
 _spec3 = _ilu.spec_from_file_location('i18n_eu', SRC / 'i18n_eu.py'); EUD = _ilu.module_from_spec(_spec3); _spec3.loader.exec_module(EUD)
+_spec4 = _ilu.spec_from_file_location('seo', SRC / 'seo.py'); SEO = _ilu.module_from_spec(_spec4); _spec4.loader.exec_module(SEO)
 _spec2 = _ilu.spec_from_file_location('imgopt', SRC / 'imgopt.py'); IMGOPT = _ilu.module_from_spec(_spec2); _spec2.loader.exec_module(IMGOPT)
 LCFG = dict(CFG.get('legal', {}), _agora=bool(AGORA))
 
@@ -196,7 +193,7 @@ __OGBLOCK__
 <link rel="preload" href="fonts/bigshoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
 {'<link rel="preload" href="img/logo-stage.png" as="image" fetchpriority="high">' if active == 'home' else ''}
 <link rel="stylesheet" href="styles.css?v={VER}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Restaurant","name":"Alma Burger","url":"https://almaburgers.com","telephone":"+34747486092","servesCuisine":["Hamburguesas","Desayunos","Postres"],"priceRange":"€€","address":{{"@type":"PostalAddress","streetAddress":"Kale Nagusia 42","postalCode":"20240","addressLocality":"Ordizia","addressRegion":"Gipuzkoa","addressCountry":"ES"}},"geo":{{"@type":"GeoCoordinates","latitude":43.054023,"longitude":-2.178607}},"sameAs":["https://www.instagram.com/almaburgers/"]}}</script>
+__LDJSON__
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -285,12 +282,15 @@ def igposts(n=12):
     return f'<div class="igposts">{out}</div>'
 
 
+FAQ_HOME_HTML = chr(10).join(f'      <details class="reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in SEO.FAQ_HOME)
+
+
 def home():
     marq = ''.join(f'<span>{t}</span><i>✶</i>' for t in ['Smash burgers', 'Desayunos', 'Picoteo', 'Tostadas', 'Hot dogs', 'Pancakes', 'Tartas de queso', 'Matcha', 'Café de especialidad'])
     return f'''<section class="hero">
   <div class="hero__copy">
     <p class="eyebrow"><span class="dot"></span><span id="openStatus">Hamburguesería · Ordizia</span></p>
-    <h1 class="sr-only">Alma Burger</h1>
+    <h1 class="sr-only">Alma Burger: hamburguesas y desayunos en Ordizia</h1>
     <div class="stagewrap">{STAGE}<div class="stage__dots" id="stageDots" role="group" aria-label="Elegir la entrada de la mascota"></div></div>
     <p class="hero__lead m-bur">No es solo comida. Es <em>ALMA</em>. Hamburguesas de recetas propias y desayunos con personalidad: dos formas de disfrutar el mismo sabor.</p>
     <p class="hero__lead m-des">Buenos días. Es hora de <em>desayunar</em>: tostadas con toppings de verdad, pancakes, matcha y café de especialidad hasta las 12:00. Y a mediodía, hamburguesas con ALMA.</p>
@@ -438,6 +438,18 @@ def home():
       <a class="tz reveal" href="el-alma.html"><img src="img/alma-propietarios.jpg" alt="" loading="lazy"><span class="tz__go">→</span><div class="tz__in"><h3>El alma</h3><p>Nuestra historia.</p></div></a>
       <a class="tz reveal" href="galeria.html"><img src="img/picoteo.jpg" alt="" loading="lazy"><span class="tz__go">→</span><div class="tz__in"><h3>Galería</h3><p>Mejor verlo que contarlo.</p></div></a>
       <a class="tz reveal" href="visitanos.html"><img src="img/local-terraza.jpg" alt="" loading="lazy"><span class="tz__go">→</span><div class="tz__in"><h3>Visítanos</h3><p>Kale Nagusia 42, Ordizia.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker reveal">Hamburguesas y desayunos en Ordizia</p><h2 class="sec__title reveal">¿Buscas dónde comer <em>en Ordizia</em>?</h2>
+    <p class="reveal" style="max-width:46em;font-size:1.1rem;margin-top:18px">Alma Burger es una hamburguesería y cafetería de desayunos en pleno centro de Ordizia, en Kale Nagusia 42, en el corazón del Goierri (Gipuzkoa). Hacemos smash burgers de recetas propias con carne jugosa, cheddar fundido y nuestras salsas, además de picoteo para compartir, bocadillos, hot dogs y tartas de queso.</p>
+    <p class="reveal" style="max-width:46em;font-size:1.1rem;margin-top:14px">Por la mañana somos el sitio para desayunar en Ordizia: tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha y zumos hasta las 12:00. A mediodía y por la noche, hamburguesas. Puedes pedir online para recoger en el local o a domicilio.</p>
+    <div class="btnrow reveal" style="margin-top:20px"><a class="btn btn--solid" href="carta.html">Ver la carta de hamburguesas</a><a class="btn" href="desayunos.html">Ver los desayunos</a><a class="btn" href="visitanos.html">Horario y cómo llegar</a></div>
+    <div class="faq" style="margin-top:30px">
+{FAQ_HOME_HTML}
     </div>
   </div>
 </section>
@@ -786,12 +798,12 @@ def nf():
 
 
 TITLES = {
-    'index': ('Alma Burger · Hamburguesas y desayunos en Ordizia', 'Hamburguesas y desayunos en Ordizia. No es solo comida. Es ALMA: smash burgers, tostadas, pancakes, matcha, cafés especiales y postres.'),
-    'alma': ('El alma · Alma Burger', 'No es solo comida. Es ALMA. La historia de Alma Burger: nuestras raíces, nuestra familia y por qué hacemos hamburguesas y desayunos con identidad propia.'),
-    'carta': ('Hamburguesas y carta · Alma Burger', 'Carta completa de Alma Burger: smash burgers, para compartir, bocadillos, hot dogs, postres y menú infantil. Pide online.'),
-    'desayunos': ('Desayunos con pasión · Alma Burger', 'Desayunos con pasión hasta las 12:00 en Ordizia: tostadas con toppings de verdad, pancakes, bowls, cafés especiales, zumos y matcha.'),
-    'galeria': ('Galería · Alma Burger', 'Las mejores fotos de los platos de Alma Burger: hamburguesas, picoteo, desayunos y postres.'),
-    'visitanos': ('Visítanos · Alma Burger', 'Kale Nagusia 42, Ordizia. Horario, mapa y contacto.'),
+    'index': ('Hamburguesas y desayunos en Ordizia · Alma Burger', 'Alma Burger, en Kale Nagusia 42 (Ordizia): smash burgers de recetas propias, desayunos con tostadas, pancakes y matcha, café de especialidad y postres. Pide online.'),
+    'alma': ('Nuestra historia y equipo · Alma Burger Ordizia', 'No es solo comida. Es ALMA. La historia de Alma Burger en Ordizia: nuestras raíces, nuestra familia y el equipo que prepara hamburguesas y desayunos con identidad propia.'),
+    'carta': ('Carta de hamburguesas en Ordizia · Alma Burger', 'Carta de Alma Burger en Ordizia: smash burgers de recetas propias, picoteo para compartir, bocadillos, hot dogs, tartas de queso y menú infantil. Pide online.'),
+    'desayunos': ('Desayunos y brunch en Ordizia · Alma Burger', 'Desayunos en Ordizia hasta las 12:00: tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha, zumos y smoothies.'),
+    'galeria': ('Fotos de hamburguesas y desayunos · Alma Burger Ordizia', 'Las mejores fotos de los platos de Alma Burger en Ordizia: smash burgers, picoteo, desayunos, matcha y postres.'),
+    'visitanos': ('Horario, cómo llegar y contacto · Alma Burger Ordizia', 'Alma Burger está en Kale Nagusia 42, Ordizia (Gipuzkoa). Horario del local y de la cocina, mapa, teléfono 747 48 60 92, WhatsApp y reparto a domicilio.'),
     'aviso': ('Aviso legal · Alma Burger', 'Aviso legal y condiciones de uso de la web de ALMA Burger & Breakfast.'),
     'privacidad': ('Política de privacidad · Alma Burger', 'Cómo trata ALMA Burger & Breakfast tus datos personales en pedidos, consultas y en la web.'),
     'cookies': ('Política de cookies · Alma Burger', 'Qué guarda la web de ALMA Burger & Breakfast en tu navegador y cómo cambiarlo.'),
@@ -809,26 +821,7 @@ BODIES = {'index': home, 'alma': alma, 'carta': carta, 'desayunos': desayunos, '
 FILES = {'index': 'index.html', 'alma': 'el-alma.html', 'carta': 'carta.html', 'desayunos': 'desayunos.html', 'galeria': 'galeria.html', 'visitanos': 'visitanos.html',
          'aviso': 'aviso-legal.html', 'privacidad': 'privacidad.html', 'cookies': 'cookies.html'}
 
-SELECTOR = '''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alma Burger · Elige versión</title>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0}body{font-family:'Bricolage Grotesque',sans-serif;background:#faf9f5;color:#0b0b0b;min-height:100vh;display:grid;place-items:center;padding:30px}
-main{max-width:980px;width:100%;text-align:center}h1{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(2rem,5vw,3.4rem);margin:10px 0 6px}p.s{opacity:.7;margin-bottom:30px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:700px){.g{grid-template-columns:1fr}}
-a{display:block;text-decoration:none;color:inherit;border:3px solid #0b0b0b;border-radius:28px;padding:26px;background:#fff;box-shadow:7px 7px 0 #0b0b0b;transition:transform .2s,box-shadow .2s}
-a:hover{transform:translate(-3px,-4px);box-shadow:11px 12px 0 #0b0b0b}h2{font-family:'Bagel Fat One';font-weight:400;font-size:1.7rem;margin-bottom:8px}
-.sw{display:flex;gap:8px;justify-content:center;margin:14px 0}.sw i{width:44px;height:44px;border-radius:50%;border:3px solid #0b0b0b}
-span.b{display:inline-block;margin-top:10px;background:#0b0b0b;color:#faf9f5;border-radius:99px;padding:8px 20px;font-weight:800}img{height:90px;margin:0 auto}</style></head><body><main>
-<img src="opcion-1-color/img/mascot.png" alt=""><h1>Alma Burger · demo web</h1><p class="s">Dos versiones del mismo sitio. Elige cuál ver.</p>
-<div class="g"><a href="opcion-1-color/index.html"><h2>Opción 1 · Color</h2><p>Crema + negro del logo, con el azul eléctrico de su carta y un amarillo cheddar de apoyo.</p>
-<div class="sw"><i style="background:#faf8f0"></i><i style="background:#0b0b0b"></i><i style="background:#1a00ad"></i><i style="background:#ffc62e"></i></div><span class="b">Ver opción 1</span></a>
-<a href="opcion-2-fiel-logo/index.html"><h2>Opción 2 · Fiel al logo</h2><p>Solo los colores del logo: negro y crema. Sin ningún color añadido.</p>
-<div class="sw"><i style="background:#faf9f5"></i><i style="background:#0b0b0b"></i></div><span class="b">Ver opción 2</span></a></div></main></body></html>'''
-
-
-COLORS = {
-    'negro': dict(css='theme-fiel.css', tcolor='#0b0b0b', name='Negro y crema', other='azul', swap='Ver la web en azul'),
-    'azul': dict(css='theme-navy.css', tcolor='#032164', name='Azul y crema', other='negro', swap='Ver la web en negro'),
-}
+TCOLOR = '#0b0b0b'   # color de la barra del navegador en el móvil
 
 
 SITE = (CFG.get('site_url') or '').strip()
@@ -860,6 +853,8 @@ def og_block(title, desc, url, img):
     return chr(10).join(tags)
 
 
+PAGE_NAMES = {'alma': 'El alma', 'carta': 'Hamburguesas y carta', 'desayunos': 'Desayunos', 'galeria': 'Galería', 'visitanos': 'Visítanos',
+              'aviso': 'Aviso legal', 'privacidad': 'Política de privacidad', 'cookies': 'Política de cookies'}
 EU_PAGES = ['index.html', 'el-alma.html', 'carta.html', 'desayunos.html', 'galeria.html', 'visitanos.html', '404.html']
 
 
@@ -891,10 +886,13 @@ def to_eu(html):
     return html
 
 
-def redirect(dest):
-    return (f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>ALMA Burger &amp; Breakfast</title>'
-            f'<script>var c="negro",l="";try{{c=localStorage.getItem("alma-color")||"negro";l=localStorage.getItem("alma-lang")==="eu"?".eu":""}}catch(e){{}}var d="{dest}".replace("{{c}}",c);if(l&&/(index|el-alma|carta|desayunos|galeria|visitanos|404)\\.html$/.test(d))d=d.replace(/\\.html$/,".eu.html");location.replace(d)</script>'
-            f'<meta http-equiv="refresh" content="1;url={dest.replace("{c}", "negro")}"><a href="{dest.replace("{c}", "negro")}">Entrar en ALMA</a>')
+def redirect(name):
+    """Página de aviso para los enlaces antiguos (negro/…): lleva a la misma página en la raíz."""
+    dest = '../' + ('' if name == 'index.html' else name)
+    canon = SITE + ('' if name == 'index.html' else name)
+    return (f'<!doctype html><html lang="es"><meta charset="utf-8"><title>ALMA Burger &amp; Breakfast</title>'
+            f'<link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0;url={dest}">'
+            f'<script>location.replace("{dest}")</script><a href="{dest}">Entrar en ALMA</a>')
 
 
 def _small_pngs(out):
@@ -909,67 +907,78 @@ def _small_pngs(out):
 
 
 def main():
-    pages = list(FILES.values()) + ['404.html']
-    for theme, t in COLORS.items():
-        out = ROOT / theme
-        if out.exists():
-            shutil.rmtree(out)
-        out.mkdir()
-        shutil.copytree(SRC / 'img', out / 'img')
-        shutil.copytree(SRC / 'themes' / theme / 'img', out / 'img', dirs_exist_ok=True)
-        shutil.copytree(SRC / 'fonts', out / 'fonts')
-        css = (SRC / 'fonts' / 'fonts.css').read_text(encoding='utf-8') + chr(10) + (SRC / 'base.css').read_text(encoding='utf-8') + '\n' + (SRC / 'pedido-v2.css').read_text(encoding='utf-8') + '\n' + (SRC / t['css']).read_text(encoding='utf-8')
-        (out / 'styles.css').write_text(css, encoding='utf-8')
-        shutil.copy(SRC / 'app.js', out / 'app.js')
-        built = {}
-        for k, fn in BODIES.items():
-            title, desc = TITLES[k]
-            active = {'index': 'home', 'alma': 'alma', 'carta': 'carta', 'desayunos': 'desayunos', 'galeria': 'galeria', 'visitanos': 'visitanos'}.get(k, '')
-            built[FILES[k]] = shell(active, title, desc, fn(), t['tcolor'])
-        built['404.html'] = shell('', 'Página no encontrada · Alma Burger', 'Página no encontrada', nf(), t['tcolor'])
-        written = []
-        for name, html0 in built.items():
-            for lang in ('es', 'eu'):
-                if lang == 'eu' and name not in EU_PAGES:
-                    continue
-                fname = name if lang == 'es' else eu_name(name)
-                html = html0.replace('<html lang="es"', f'<html lang="es" data-theme="{theme}"', 1)
-                html = html.replace('__SWAP__', f'../{t["other"]}/{fname}').replace('__SWAPNAME__', t['swap'])
-                alt = (eu_name(name) if name in EU_PAGES else 'index.eu.html') if lang == 'es' else './' + name  # './' para que no se cambie a .eu
-                html = (html.replace('__LANGHREF__', alt).replace('__LANGCODE__', 'eu' if lang == 'es' else 'es')
-                        .replace('__LANGLABEL__', 'Euskaraz' if lang == 'es' else 'En castellano')
-                        .replace('__LANGFROM__', 'ES' if lang == 'es' else 'EU').replace('__LANGTXT__', 'EU' if lang == 'es' else 'ES'))
-                if lang == 'eu':
-                    html = to_eu(html)
-                m = _re.search(r'<title>(.*?)</title>', html); dm = _re.search(r'<meta name="description" content="([^"]*)">', html)
-                url = SITE + theme + '/' + ('' if fname == 'index.html' else fname)
-                og = og_block(m.group(1), dm.group(1), url, SITE + theme + '/img/share.jpg')
-                if lang == 'eu':
-                    og = og.replace('content="es_ES"', 'content="eu_ES"').replace('hamburguesas y desayunos en Ordizia', 'hanburgesak eta gosariak Ordizian')
-                if name in EU_PAGES:
-                    og += chr(10) + f'<link rel="alternate" hreflang="es" href="{SITE + theme + "/" + name}">' + chr(10) + f'<link rel="alternate" hreflang="eu" href="{SITE + theme + "/" + eu_name(name)}">'
-                html = html.replace('__OGBLOCK__', og, 1)
-                html = html.replace('<head>', '<head>\n<script>try{localStorage.setItem("alma-color","' + theme + '");localStorage.setItem("alma-lang","' + lang + '")}catch(e){}</script>', 1)
-                (out / fname).write_text(html, encoding='utf-8')
-                written.append(fname)
-        (out / 'eu.js').write_text('window.ALMA_EU=' + json.dumps(EUD.JS, ensure_ascii=False) + ';' + chr(10), encoding='utf-8')
-        IMGOPT.build(out, [out / n for n in written], [out / 'app.js'])
-        _small_pngs(out)
-    # raíz: intro con selector de color + redirecciones de los enlaces antiguos
-    # La web se ve siempre en negro y crema: quien entra por la raíz pasa directo (en su idioma, si ya eligió euskera).
-    # La intro se queda debajo solo como respaldo (sin JavaScript) y para que las vistas previas al compartir sigan saliendo.
-    intro = (SRC / 'intro.html').read_text(encoding='utf-8').replace('__SITE__', SITE)
-    skip = ('<script>var l="";try{l=localStorage.getItem("alma-lang")==="eu"?".eu":""}catch(e){}'
-            'location.replace("negro/index"+l+".html")</script>')
-    intro = intro.replace('<head>', '<head>\n' + skip, 1)
-    (ROOT / 'index.html').write_text(intro, encoding='utf-8')
-    for name in pages:
-        if name != 'index.html':
-            (ROOT / name).write_text(redirect('{c}/' + name), encoding='utf-8')
-    for old, col in (('opcion-1-color', 'azul'), ('opcion-2-fiel-logo', 'negro')):
-        (ROOT / old).mkdir(exist_ok=True)
-        for name in pages:
-            (ROOT / old / name).write_text(redirect(f'../{col}/' + name), encoding='utf-8')
+    # limpiar lo generado antes (y las versiones antiguas que ya no existen)
+    for d in ('img', 'fonts', 'negro', 'azul', 'opcion-1-color', 'opcion-2-fiel-logo'):
+        if (ROOT / d).exists():
+            shutil.rmtree(ROOT / d)
+    out = ROOT
+    shutil.copytree(SRC / 'img', out / 'img')
+    shutil.copytree(SRC / 'themes' / 'negro' / 'img', out / 'img', dirs_exist_ok=True)
+    shutil.copytree(SRC / 'fonts', out / 'fonts')
+    css = (SRC / 'fonts' / 'fonts.css').read_text(encoding='utf-8') + chr(10) + (SRC / 'base.css').read_text(encoding='utf-8') + '\n' + (SRC / 'pedido-v2.css').read_text(encoding='utf-8') + '\n' + (SRC / 'theme-fiel.css').read_text(encoding='utf-8')
+    (out / 'styles.css').write_text(css, encoding='utf-8')
+    shutil.copy(SRC / 'app.js', out / 'app.js')
+    built = {}
+    for k, fn in BODIES.items():
+        title, desc = TITLES[k]
+        active = {'index': 'home', 'alma': 'alma', 'carta': 'carta', 'desayunos': 'desayunos', 'galeria': 'galeria', 'visitanos': 'visitanos'}.get(k, '')
+        built[FILES[k]] = shell(active, title, desc, fn(), TCOLOR)
+    built['404.html'] = shell('', 'Página no encontrada · Alma Burger', 'Página no encontrada', nf(), TCOLOR)
+    written, sm, stubs = [], [], []
+    curl = lambda n: SITE + ('' if n == 'index.html' else n)
+    for name, html0 in built.items():
+        for lang in ('es', 'eu'):
+            if lang == 'eu' and name not in EU_PAGES:
+                continue
+            fname = name if lang == 'es' else eu_name(name)
+            html = html0
+            alt = (eu_name(name) if name in EU_PAGES else 'index.eu.html') if lang == 'es' else './' + name  # './' para que no se cambie a .eu
+            html = (html.replace('__LANGHREF__', alt).replace('__LANGCODE__', 'eu' if lang == 'es' else 'es')
+                    .replace('__LANGLABEL__', 'Euskaraz' if lang == 'es' else 'En castellano')
+                    .replace('__LANGFROM__', 'ES' if lang == 'es' else 'EU').replace('__LANGTXT__', 'EU' if lang == 'es' else 'ES'))
+            if lang == 'eu':
+                html = to_eu(html)
+            m = _re.search(r'<title>(.*?)</title>', html); dm = _re.search(r'<meta name="description" content="([^"]*)">', html)
+            url = curl(fname)
+            og = og_block(m.group(1), dm.group(1), url, SITE + 'img/share.jpg')
+            og += chr(10) + f'<link rel="apple-touch-icon" href="{SITE}img/mascot.png">'
+            if lang == 'eu':
+                og = og.replace('content="es_ES"', 'content="eu_ES"').replace('hamburguesas y desayunos en Ordizia', 'hanburgesak eta gosariak Ordizian')
+                og = og.replace('<meta property="og:site_name"', '<meta property="og:locale:alternate" content="es_ES">' + chr(10) + '<meta property="og:site_name"', 1)
+            else:
+                og = og.replace('<meta property="og:site_name"', '<meta property="og:locale:alternate" content="eu_ES">' + chr(10) + '<meta property="og:site_name"', 1)
+            if name in EU_PAGES:
+                og += chr(10) + f'<link rel="alternate" hreflang="es" href="{curl(name)}">' + chr(10) + f'<link rel="alternate" hreflang="eu" href="{curl(eu_name(name))}">' + chr(10) + f'<link rel="alternate" hreflang="x-default" href="{curl(name)}">'
+            og += chr(10) + ('<meta name="robots" content="noindex,follow">' if name == '404.html' else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">')
+            for key, meta in (('google_site_verification', 'google-site-verification'), ('bing_site_verification', 'msvalidate.01')):
+                if (CFG.get(key) or '').strip():
+                    og += chr(10) + f'<meta name="{meta}" content="{CFG[key].strip()}">'
+            # datos estructurados (Restaurant, WebSite, WebPage, migas de pan, carta y preguntas frecuentes)
+            tr = (lambda x: x) if lang == 'es' else (lambda x: EUD.SEO_EU.get(x) or EUD.JS.get(x) or EUD.TXT.get(x, x))
+            page = next((k for k, v in FILES.items() if v == name), '404')
+            urls = {k: curl(v if (lang == 'es' or v not in EU_PAGES) else eu_name(v)) for k, v in FILES.items()}
+            crumbs = [(tr('Inicio'), urls['index']), (tr(PAGE_NAMES.get(page, '')), urls.get(page, ''))]
+            ld = SEO.graph(SRC, SITE, page, lang, _html.unescape(m.group(1)), _html.unescape(dm.group(1)), urls, AGORA, tr, crumbs)
+            html = html.replace('__LDJSON__', ld, 1)
+            if name != '404.html':
+                sm.append((url, {'es': curl(name), 'eu': curl(eu_name(name))} if name in EU_PAGES else None))
+                stubs.append(fname)
+            html = html.replace('__OGBLOCK__', og, 1)
+            pre = ''
+            if fname == 'index.html':   # quien entra desde fuera y ya había elegido euskera, pasa directo a la versión en euskera
+                pre = 'try{if(localStorage.getItem("alma-lang")==="eu"&&(!document.referrer||new URL(document.referrer).origin!==location.origin))location.replace("index.eu.html")}catch(e){}'
+            html = html.replace('<head>', '<head>\n<script>' + pre + 'try{localStorage.setItem("alma-lang","' + lang + '")}catch(e){}</script>', 1)
+            (out / fname).write_text(html, encoding='utf-8')
+            written.append(fname)
+    (out / 'eu.js').write_text('window.ALMA_EU=' + json.dumps(EUD.JS, ensure_ascii=False) + ';' + chr(10), encoding='utf-8')
+    IMGOPT.build(out, [out / n for n in written], [out / 'app.js'])
+    _small_pngs(out)
+    # negro/: solo avisos que llevan a la raíz, para que los enlaces antiguos sigan funcionando
+    (ROOT / 'negro').mkdir()
+    for fname in stubs:
+        (ROOT / 'negro' / fname).write_text(redirect(fname), encoding='utf-8')
+    (ROOT / 'sitemap.xml').write_text(SEO.sitemap(SITE, sm), encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(SEO.robots(SITE), encoding='utf-8')
     print('ok')
 
 

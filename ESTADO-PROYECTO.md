@@ -10,14 +10,14 @@ El usuario hace de intermediario con la clienta (la dueña del local): le enseñ
 
 - Repositorio: `https://github.com/sefiro888/almaburger` (rama `main`).
 - Publicada con GitHub Pages en `https://sefiro888.github.io/almaburger/`. El dominio previsto es `almaburgers.com` (aún no activo).
-- Dos versiones de color, mismo contenido: **negro** (negro y crema del logo) y **azul** (azul marino y crema).
+- Un solo color: negro y crema del logo (la versión azul era una prueba y se eliminó).
 - Dos idiomas: castellano y **euskera** (`*.eu.html`); las páginas legales solo en castellano.
 - Páginas: Inicio · El alma · Hamburguesas (carta) · Desayunos · Galería · Visítanos · 404 · Aviso legal · Privacidad · Cookies.
-- La raíz (`index.html`) es una intro que deja elegir color e idioma; el resto de HTML de la raíz son redirecciones.
+- La web está en la **raíz** (`almaburgers.com/`, `carta.html`…). La carpeta `negro/` solo contiene avisos que redirigen a la raíz, para que los enlaces antiguos sigan funcionando.
 
 ## 2. Regla de oro: se edita `_src/`, nunca lo generado
 
-Todo lo que hay en `negro/`, `azul/`, `opcion-1-color/`, `opcion-2-fiel-logo/` y los `.html` de la raíz **lo genera el build** y se borra y se rehace cada vez.
+Todo lo que hay en la raíz (`*.html`, `styles.css`, `app.js`, `eu.js`, `img/`, `fonts/`, `sitemap.xml`, `robots.txt`) y en `negro/` **lo genera el build** y se rehace cada vez.
 
 ```
 python _src/build.py
@@ -33,19 +33,19 @@ Imprime `ok` al terminar. Después hay que commitear tanto `_src/` como las carp
 | `app.js` | Todo el JavaScript: la carta (`const MENU`, al principio), filtros, destacados, horario y cartel abierto/cerrado («Horario del local»), pedido, test «¿Qué burger eres?», comentarios de la mascota, Instagram… |
 | `base.css` | Estilos base. |
 | `pedido-v2.css` | Estilos añadidos después; lo más reciente está al **final** del fichero. |
-| `theme-fiel.css` / `theme-navy.css` | Colores del tema negro / azul. |
+| `theme-fiel.css` | Colores de la web (negro y crema). |
 | `i18n_eu.py` | Traducciones al euskera (`TXT`, `ATTR`, `RAW`, `JS`). **Todo texto nuevo en castellano necesita su traducción aquí**, o saldrá en castellano en la versión `.eu`. |
 | `config.json` | Enlace de pedidos de Ágora (`agora_url`), URL pública (`site_url`) y datos legales del titular. |
-| `intro.html` | La intro de la raíz (elegir color e idioma). |
-| `img/` | Imágenes comunes. `themes/azul/img/` sobrescribe las que cambian de color en la versión azul (mascota, logos…). |
+| `img/` | Imágenes comunes. `themes/negro/img/` añade el logo en tinta negra. |
 | `imgopt.py` | Lo llama el build: genera los WebP y pone ancho y alto en los `<img>`. Usa `_cache/`. |
-| `make_share.py`, `make_theme_assets.py`, `legal.py`, `update_instagram.py` | Utilidades: imagen para compartir, recolorear para el tema azul, textos legales, actualizar `data/instagram.json`. |
+| `seo.py` | SEO: datos estructurados (JSON-LD), `sitemap.xml` y `robots.txt`. Detalles y pasos de Search Console en `SEO.md`. |
+| `make_share.py`, `make_theme_assets.py`, `legal.py`, `update_instagram.py` | Utilidades: imagen para compartir, generar el logo, textos legales, actualizar `data/instagram.json`. |
 
-El CSS final de cada tema es `fonts.css + base.css + pedido-v2.css + tema`, en ese orden.
+El CSS final es `fonts.css + base.css + pedido-v2.css + theme-fiel.css`, en ese orden.
 
 ### Colores
 
-Usar siempre las variables, nunca colores fijos: `--ink` (tinta: negro o azul marino), `--cream`, `--card` (crema claro de tarjetas), `--accent` / `--accent-fg`. Así todo funciona solo en los dos temas.
+Usar siempre las variables, nunca colores fijos: `--ink` (tinta: negro), `--cream`, `--card` (crema claro de tarjetas), `--accent` / `--accent-fg`.
 Las únicas excepciones aceptadas son el verde `#2fd16b` y el coral `#ff8f7a` del puntito del cartel abierto/cerrado.
 
 ## 3. Cómo verlo en local
@@ -56,14 +56,14 @@ Desde la raíz del proyecto:
 python -m http.server 5180
 ```
 
-y abrir `http://localhost:5180/negro/index.html` (o `/azul/…`, o `/negro/index.eu.html`).
+y abrir `http://localhost:5180/` (o `/index.eu.html`).
 El puerto 5173 lo suele tener ocupado otra sesión; por eso se usa el 5180. Los efectos del menú solo se ven en pantallas de más de 980 px de ancho.
 
 ## 4. Estilo y personalidad
 
 - Estética de pegatina: bordes de tinta gruesos, sombras duras desplazadas, ligeras rotaciones, tipografía Big Shoulders Display en mayúsculas.
 - **La mascota**: una hamburguesa con gafas de sol redondas, brazos y piernas de goma, guantes blancos y zapatillas, en estilo de dibujo animado de los años 30 («rubber hose»), solo trazo de tinta y relleno crema. Archivos: `mascot.png`, `mascot-body/legL/legR.png` (versión animada que anda), `mascot-sleep.png` (dormida, abrazada a una almohada), `stickers/`, `ill/` (ilustraciones de cabecera de cada página).
-- Cuando hace falta una imagen nueva, se le da al usuario un **prompt en inglés** para que la genere él con su herramienta, pidiéndole que adjunte `negro/img/mascot.png` como referencia. Luego se limpia el fondo y se recolorea a los dos temas con Python y Pillow (ver el último apartado del historial).
+- Cuando hace falta una imagen nueva, se le da al usuario un **prompt en inglés** para que la genere él con su herramienta, pidiéndole que adjunte `img/mascot.png` como referencia. Luego se limpia el fondo y se recolorea a los dos temas con Python y Pillow (ver el último apartado del historial).
 
 ## 5. Últimos cambios (los más recientes primero)
 
@@ -78,7 +78,7 @@ El puerto 5173 lo suele tener ocupado otra sesión; por eso se usa el 5180. Los 
 | `a6fc685` | Ficha de un producto **sin foto**: tarjeta crema con puntitos, la mascota entera dando saltitos, el nombre en pegatina y «Foto en camino». Antes salía la mascota desmontada sobre rayas grises. |
 | `8fe93e1` | **Material nuevo de la clienta (20/11)**: La Matru 15,50 €, La Reinita 18,00 €; precios nuevos de tostadas (6, 7, 9 y 11) y matchas; bebidas nuevas con ube y matcha azul; sección **Fuera de carta** con tres minibrioches (15,50 €); Alitas teriyaki y Ensalada de salmón y aguacate (sin precio todavía); fotos reales de muchos platos y bebidas; **equipo real** en El alma (Abrahan, Lidia, Maddi, Jefferson y Jesús, con su plato favorito); galería ampliada. En desayunos, dentro de cada grupo salen primero los platos con foto. |
 | `d55f797` | **Menú superior con más gracia**: subrayado de rotulador que se dibuja al pasar el ratón, inclinación tipo pegatina, la página actual rodeada con un círculo a boli, y un **mini-dibujo por sección** que asoma por encima al pasar el ratón (corazón en El alma, burger en Hamburguesas, taza con humo en Desayunos, cámara con flash en Galería, pin que bota en Visítanos). SVG en `build.py` (`NAV_DOODLES`), CSS al final de `pedido-v2.css`. Ocultos en el menú del móvil. |
-| `8a0f5cd` | Mascota dormida (`mascot-sleep.png`) para el cartel de cerrado. Generada con IA por el usuario, limpiada y recoloreada para cada tema. |
+| `8a0f5cd` | Mascota dormida (`mascot-sleep.png`) para el cartel de cerrado. Generada con IA por el usuario, limpiada. |
 | `303bd21` | **Cartel abierto/cerrado** rediseñado: píldora crema con borde de tinta (antes era toda verde y chillona); solo el puntito es verde (abierto) o coral (cerrado); la mascota asoma por la derecha saludando, y dormida con «z z z» cuando está cerrado. |
 | `d1264f2` | Abierto/cerrado calculado según el horario del local (hora de Madrid); la cocina tiene su horario aparte. |
 | `4bf3818` | Web en euskera. |
@@ -87,6 +87,8 @@ El puerto 5173 lo suele tener ocupado otra sesión; por eso se usa el 5180. Los 
 Historial completo con `git log --oneline`.
 
 ## 6. Pendiente (por dónde seguir)
+
+0. **SEO** (preparado, sin publicar): ver `SEO.md`. Falta subir, verificar `almaburgers.com` en Google Search Console y enviar `sitemap.xml`; además, ficha de Google Business Profile.
 
 1. **Publicar**: todo lo de la tabla anterior está publicado (último envío el 20/11/2026, con el material nuevo). Para publicar cambios nuevos: `git push`, solo cuando el usuario lo diga; GitHub Pages tarda uno o dos minutos en actualizarse. Para ver qué falta por subir: `git status -sb`.
 2. **Preguntas para Alma Burger**: ver el apartado 8. Cuando llegue cada respuesta, aplicarla y tacharla de la lista.
