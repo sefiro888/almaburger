@@ -13,7 +13,7 @@ DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 # Preguntas de la portada: se ven en la web y alimentan el FAQPage (castellano; el euskera está en i18n_eu.py)
 FAQ_HOME = [
     ('¿Dónde comer una buena hamburguesa en Ordizia?',
-     'En Alma Burger, en Kale Nagusia 42. Hacemos smash burgers de recetas propias, como La Reinita, La Cabrona o Doble Dosis, con carne jugosa y queso cheddar fundido. La carta completa está en esta web.'),
+     'En Alma Burger, en Kale Nagusia 42. Hacemos smash burgers de recetas propias, como La Cabrona o Doble Dosis, con carne jugosa y queso cheddar fundido. La carta completa está en esta web.'),
     ('¿Dónde desayunar en Ordizia?',
      'En Alma Burger servimos desayunos hasta las 12:00: de lunes a viernes desde las 8:00, y sábados y domingos desde las 9:00. Tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha y zumos.'),
     ('¿Cuál es el horario de Alma Burger?',

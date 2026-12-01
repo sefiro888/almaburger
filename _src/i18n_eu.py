@@ -278,7 +278,7 @@ TXT = {
     '<b>17</b> hamburguesas': '<b>17</b> hanburgesa',
     '<b>41</b> desayunos y bebidas': '<b>41</b> gosari eta edari',
     '<b>8:00</b> abrimos con café': '<b>8:00</b> kafearekin irekitzen dugu',
-    'Burger del mes · La Reinita': 'Hilabeteko burgerra · La Reinita',
+    'Burger del mes · Tijuana': 'Hilabeteko burgerra · Tijuana',
     'Desayunos · hasta las 12:00': 'Gosariak · 12:00ak arte',
     'Picoteo': 'Mokadutxoak',
     'Hot dogs': 'Hot dogak',
@@ -335,11 +335,9 @@ TXT = {
     'Terminas el pedido en nuestra página de pedidos y llega directo a la cocina.':
         'Eskaera gure eskaera-orrian amaitzen duzu, eta zuzenean sukaldera iristen da.',
     'Burger del mes 👑': 'Hilabeteko burgerra 👑',
-    'Una reina con mucho carácter y sabor venezolano: carne smash jugosa, cheddar bien fundido, panceta crujiente, nuestra salsa ajonesa y la auténtica protagonista, el topping de reina pepiada, con pollo deshilachado, aguacate, cebolla morada, cilantro y una mezcla cremosa irresistible.':
-        'Izaera handiko erregina, Venezuelako zaporearekin: haragi smash mamitsua, ondo urtutako cheddarra, hirugiharra kurruskaria, gure ajonesa saltsa eta benetako protagonista, reina pepiada toppinga: oilasko xehatua, ahuakatea, tipula gorria, koriandroa eta nahasketa krematsu ezin hobea.',
-    'La Reinita no viene a participar, viene a reinar.': 'La Reinita ez dator parte hartzera, erreinatzera dator.',
-    'Verla en Instagram ↗': 'Ikusi Instagramen ↗',
-    'Y La Puerquita se queda en la carta como novedad.': 'Eta La Puerquita kartan geratzen da, berritasun gisa.',
+    'Doble carne smash, mayonesa de Tijuana, salsa BBQ de Tijuana, polvo de Tijuana y panceta. Una burger con mucho carácter y un toque de México, por 19,50 €.':
+        'Haragi smash bikoitza, Tijuana maionesa, Tijuana BBQ saltsa, Tijuana hautsa eta hirugiharra. Izaera handiko burgerra, Mexikoko ukitu batekin, 19,50 €-tan.',
+    'Solo este mes: pídela antes de que se acabe.': 'Hilabete honetan bakarrik: eskatu amaitu baino lehen.',
     'Descubre': 'Ezagutu',
     'Todo Alma, <em>en un vistazo</em>': 'Alma osoa, <em>begirada batean</em>',
     'Smash burgers, picoteo, bocadillos, hot dogs y postres.': 'Smash burgerrak, mokadutxoak, ogitartekoak, hot dogak eta postreak.',
@@ -455,8 +453,8 @@ ATTR = {
     'Alma Burger. Logo de ALMA Burger & Breakfast. Una hamburguesa con gafas asoma por detrás del nombre y saluda':
         'Alma Burger. ALMA Burger & Breakfast-en logoa. Betaurrekodun hanburgesa bat izenaren atzetik agertu eta agurtzen du',
     'Elegir la entrada de la mascota': 'Aukeratu maskotaren sarrera',
-    'La Reinita, la burger del mes: smash con panceta y topping de reina pepiada': 'La Reinita, hilabeteko burgerra: smash hirugiharrarekin eta reina pepiada toppingarekin',
-    'La Reinita, smash con panceta y topping de reina pepiada': 'La Reinita, smash hirugiharrarekin eta reina pepiada toppingarekin',
+    'Tijuana, la burger del mes: doble smash con panceta y polvo de Tijuana': 'Tijuana, hilabeteko burgerra: smash bikoitza hirugiharrarekin eta Tijuana hautsarekin',
+    'Tijuana, doble smash con panceta y polvo de Tijuana': 'Tijuana, smash bikoitza hirugiharrarekin eta Tijuana hautsarekin',
     'Kale Nagusia 42, Ordizia. Horario, mapa y contacto.': 'Kale Nagusia 42, Ordizia. Ordutegia, mapa eta harremana.',
     'Un perrito caliente abriendo una puerta y saludando': 'Hot dog bat atea ireki eta agurtzen',
     'Mapa de Alma Burger en Ordizia': 'Alma Burgerren mapa, Ordizian',
@@ -483,8 +481,8 @@ TXT.update({
     'Ver los desayunos': 'Ikusi gosariak',
     'Horario y cómo llegar': 'Ordutegia eta nola iritsi',
     '¿Dónde comer una buena hamburguesa en Ordizia?': 'Non jan hanburgesa on bat Ordizian?',
-    'En Alma Burger, en Kale Nagusia 42. Hacemos smash burgers de recetas propias, como La Reinita, La Cabrona o Doble Dosis, con carne jugosa y queso cheddar fundido. La carta completa está en esta web.':
-        'Alma Burger-en, Kale Nagusia 42an. Berariazko errezetetako smash hanburgesak egiten ditugu, hala nola La Reinita, La Cabrona edo Doble Dosis, haragi gozoarekin eta cheddar urtuarekin. Karta osoa web honetan duzu.',
+    'En Alma Burger, en Kale Nagusia 42. Hacemos smash burgers de recetas propias, como La Cabrona o Doble Dosis, con carne jugosa y queso cheddar fundido. La carta completa está en esta web.':
+        'Alma Burger-en, Kale Nagusia 42an. Berariazko errezetetako smash hanburgesak egiten ditugu, hala nola La Cabrona edo Doble Dosis, haragi gozoarekin eta cheddar urtuarekin. Karta osoa web honetan duzu.',
     '¿Dónde desayunar en Ordizia?': 'Non gosaldu Ordizian?',
     'En Alma Burger servimos desayunos hasta las 12:00: de lunes a viernes desde las 8:00, y sábados y domingos desde las 9:00. Tostadas con toppings de verdad, pancakes, bowls, croissants, café de especialidad, matcha y zumos.':
         'Alma Burger-en gosariak 12:00ak arte ematen ditugu: astelehenetik ostiralera 8:00etatik aurrera, eta larunbat eta igandeetan 9:00etatik aurrera. Benetako toppingak dituzten txigorkiak, pancakeak, bolak, kruasanak, kalitate bereziko kafea, matcha eta zumuak.',
@@ -551,8 +549,8 @@ JS.update({
     'Suplementos: huevo 1,70€ · jamón 2,30€ · aguacate 2,00€ · salmón 2,10€ · burrata 3,50€.':
         'Gehigarriak: arrautza 1,70€ · urdaiazpikoa 2,30€ · ahuakatea 2,00€ · izokina 2,10€ · burrata 3,50€.',
     # hamburguesas
-    'Carne smash jugosa, cheddar bien fundido, panceta crujiente, nuestra salsa ajonesa y topping de reina pepiada: pollo deshilachado, aguacate, cebolla morada, cilantro y una mezcla cremosa. Sabor venezolano.':
-        'Haragi smash mamitsua, ondo urtutako cheddarra, hirugiharra kurruskaria, gure ajonesa saltsa eta reina pepiada toppinga: oilasko xehatua, ahuakatea, tipula gorria, koriandroa eta nahasketa krematsua. Venezuelako zaporea.',
+    'Doble carne smash, mayonesa de Tijuana, salsa BBQ de Tijuana, polvo de Tijuana y panceta':
+        'Haragi smash bikoitza, Tijuana maionesa, Tijuana BBQ saltsa, Tijuana hautsa eta hirugiharra',
     'Doble carne smash con queso cheddar, jugoso pulled pork en su salsa, salsa Emmy en ambas tapas y ensalada de cebolla encurtida. Todo en pan brioche.':
         'Haragi smash bikoitza cheddar gaztarekin, pulled pork mamitsua bere saltsan, Emmy saltsa bi ogi-erdietan eta tipula ozpinetako entsalada. Dena brioche ogian.',
     'Carne smash con queso cheddar y cebolla caramelizada': 'Haragi smash cheddar gaztarekin eta tipula karamelizatuarekin',
@@ -686,8 +684,8 @@ JS.update({
     'Salto sorpresa': 'Ezusteko jauzia', 'Desde la izquierda': 'Ezkerretik', 'Giro desde la derecha': 'Biraka eskuinetik',
     'Tres rebotes': 'Hiru errebote', 'Arco y reverencia': 'Arkua eta agurra', 'Entrada {n}: {t}': '{n}. sarrera: {t}',
     # mascota que habla
-    '¡La burger del mes! Viene a reinar.': 'Hilabeteko burgerra! Erreinatzera dator.',
-    'Reina pepiada con sabor venezolano.': 'Reina pepiada, Venezuelako zaporearekin.',
+    '¡La burger del mes! Con polvo de Tijuana.': 'Hilabeteko burgerra! Tijuana hautsarekin.',
+    'Ojo al polvo de Tijuana.': 'Adi Tijuana hautsarekin.',
     'Pulled pork y salsa Emmy. Potente.': 'Pulled pork eta Emmy saltsa. Indartsua.', '¡Novedad en la carta!': 'Berritasuna kartan!',
     'Tres carnes. Ven con hambre.': 'Hiru haragi. Etorri goseak.', 'Con Doritos. Sí, con Doritos.': 'Doritosekin. Bai, Doritosekin.',
     'Queso de cabra, ¿te atreves?': 'Ahuntz-gazta, ausartzen zara?', 'Mucho cheddar. MUCHO.': 'Cheddar asko. ASKO.',
@@ -738,7 +736,6 @@ JS.update({
     'Hambre con carácter y mucho crujiente.': 'Izaeradun gosea eta kurruskari asko.',
     'Dulce y picante a la vez. No te decides y está bien.': 'Gozoa eta pikantea batera. Ez zara erabakitzen, eta ondo dago.',
     'Nueva en la carta. Potente y cremosa.': 'Berria kartan. Indartsua eta krematsua.',
-    'Una reina con carácter. No vienes a participar, vienes a reinar.': 'Izaeradun erregina. Ez zatoz parte hartzera, erreinatzera zatoz.',
     'Pregunta {n} de {t}': '{n}. galdera ({t}etik)', '← Volver': '← Itzuli', 'Tu resultado': 'Zure emaitza', 'Eres <em>{x}</em>': '<em>{x}</em> zara',
     ' · con versión vegetariana': ' · bertsio begetarianoarekin', 'Ver la ficha': 'Ikusi fitxa', 'También te pegan': 'Hauek ere ondo datozkizu',
     'Compartir mi resultado': 'Partekatu nire emaitza', 'Repetir el test': 'Errepikatu testa',

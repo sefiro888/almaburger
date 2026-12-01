@@ -10,7 +10,7 @@ TAG_LABEL = {'pollo': 'Pollo', 'picante': 'Picante', 'dulce': 'Dulce', 'veg': 'V
              'nuevo': 'Nuevo', 'mes': 'Burger del mes', 'clásica': 'Clásica'}
 FILTERS_ALL = ['pollo', 'picante', 'dulce', 'veg', 'trufa']
 FILTERS_DES = ['dulce', 'veg']
-HOME_FEATURED = ['La Reinita', 'La Puerquita', 'Doble Dosis', 'La Dori', 'La Triplona', 'Gordi Deluxe', 'Patatas trufadas']
+HOME_FEATURED = ['Tijuana', 'La Puerquita', 'Doble Dosis', 'La Dori', 'La Triplona', 'Gordi Deluxe', 'Patatas trufadas']
 HOME_FEATURED_B = ['Salmón y mascarpone', 'Pancakes de Ferrero', 'Pancakes de Nutella', 'Matcha goloso']
 DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 ORDER = [1, 2, 3, 4, 5, 6, 0]

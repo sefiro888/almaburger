@@ -18,7 +18,7 @@ const PG = p => EU_ON ? p.replace(/^([a-z0-9-]+)\.html/, '$1.eu.html') : p;
 const P = (n, d, p, t = [], i = '') => ({ n, dn: T_(n), d: T_(d), p, t, i });
 const MENU = {
   hamburguesas: { label: 'Hamburguesas', items: [
-    P('La Reinita', 'Carne smash jugosa, cheddar bien fundido, panceta crujiente, nuestra salsa ajonesa y topping de reina pepiada: pollo deshilachado, aguacate, cebolla morada, cilantro y una mezcla cremosa. Sabor venezolano.', 18, ['mes'], 'la-reinita'),
+    P('Tijuana', 'Doble carne smash, mayonesa de Tijuana, salsa BBQ de Tijuana, polvo de Tijuana y panceta', 19.5, ['mes'], 'tijuana'),
     P('La Puerquita', 'Doble carne smash con queso cheddar, jugoso pulled pork en su salsa, salsa Emmy en ambas tapas y ensalada de cebolla encurtida. Todo en pan brioche.', 18.5, ['nuevo'], 'la-puerquita'),
     P('La Básica', 'Carne smash con queso cheddar y cebolla caramelizada', 10, ['clásica'], 'la-basica'),
     P('Doble Dosis', 'Doble carne smash, cheddar, panceta, cebolla caramelizada y salsa BBQ', 15.5, [], 'doble-dosis'),
@@ -235,7 +235,7 @@ if (menuEl) {
 const feat = $('#featured');
 const featB = $('#featuredB');
 if (featB && featB.dataset.pre !== '1') featB.innerHTML = ['Salmón y mascarpone', 'Pancakes de Ferrero', 'Pancakes de Nutella', 'Matcha goloso'].map((n, k) => { const it = allItems.find(i => i.n === n && i.cat === 'desayunos'); return it ? card(it, k) : ''; }).join('');
-if (feat && feat.dataset.pre !== '1') feat.innerHTML = ['La Reinita', 'La Puerquita', 'Doble Dosis', 'La Dori', 'La Triplona', 'Gordi Deluxe', 'Patatas trufadas']
+if (feat && feat.dataset.pre !== '1') feat.innerHTML = ['Tijuana', 'La Puerquita', 'Doble Dosis', 'La Dori', 'La Triplona', 'Gordi Deluxe', 'Patatas trufadas']
   .map((n, k) => card(allItems.find(i => i.n === n), k)).join('');
 
 /* ---------- Contadores ---------- */
@@ -706,7 +706,7 @@ if (stageEl) {
   const hasItems = !!document.querySelector('[data-open], #menu, #featured, #featuredB');
   if (!hasItems && !['index', 'visitanos'].includes(page)) return;
   const BY_NAME = {
-    'La Reinita': ['¡La burger del mes! Viene a reinar.', 'Reina pepiada con sabor venezolano.'],
+    'Tijuana': ['¡La burger del mes! Con polvo de Tijuana.', 'Ojo al polvo de Tijuana.'],
     'La Puerquita': ['Pulled pork y salsa Emmy. Potente.', '¡Novedad en la carta!'],
     'La Triplona': ['Tres carnes. Ven con hambre.'],
     'La Dori': ['Con Doritos. Sí, con Doritos.'],
@@ -820,8 +820,7 @@ if (stageEl) {
     'La Diabla': [2, 'original', 2, 'pollo', 'Pícaro y con chispa. Un poco travieso.'],
     'Furia de Pollo': [3, 'queso', 0, 'pollo', 'Hambre con carácter y mucho crujiente.'],
     'La Picosita': [2, 'dulce', 1, 'pollo', 'Dulce y picante a la vez. No te decides y está bien.'],
-    'La Puerquita': [3, 'original', 0, 'carne', 'Nueva en la carta. Potente y cremosa.'],
-    'La Reinita': [2, 'original', 0, 'carne', 'Una reina con carácter. No vienes a participar, vienes a reinar.']
+    'La Puerquita': [3, 'original', 0, 'carne', 'Nueva en la carta. Potente y cremosa.']
   };
   const burgers = () => MENU.hamburguesas.items.filter(i => PR[i.n]);
   let step = 0, ans = [];

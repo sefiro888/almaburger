@@ -304,7 +304,7 @@ def home():
   </div>
   <div class="hero__visual" id="heroVisual">
     <div class="blob"></div>
-    <figure class="hero__photo hero__photo--white"><img src="img/dishes/la-reinita.jpg" alt="La Reinita, la burger del mes: smash con panceta y topping de reina pepiada" fetchpriority="high"><a class="hero__tag" href="carta.html#hamburguesas">Burger del mes · La Reinita</a></figure>
+    <figure class="hero__photo hero__photo--white"><img src="img/dishes/tijuana.jpg" alt="Tijuana, la burger del mes: doble smash con panceta y polvo de Tijuana" fetchpriority="high"><a class="hero__tag" href="carta.html#hamburguesas">Burger del mes · Tijuana</a></figure>
     <figure class="hero__photo hero__photo--b"><img src="img/tostada.jpg" alt="Tostada de salmón, aguacate y hummus de remolacha"><a class="hero__tag hero__tag--b" href="desayunos.html">Desayunos · hasta las 12:00</a></figure>
     <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="96"/><text><textPath href="#circ" font-size="17" font-weight="800" textLength="440" lengthAdjust="spacing">HAMBURGUESAS · DESAYUNOS · ALMA · </textPath></text><text x="100" y="118" text-anchor="middle" font-size="62" font-family="Bagel Fat One">✶</text></svg>
   </div>
@@ -415,17 +415,15 @@ def home():
 
 <section class="sec sec--band">
   <div class="wrap split">
-    <div class="split__pic reveal"><figure class="ph ph--white" style="inset:0 8% 8% 0;transform:rotate(-3deg)"><img src="img/dishes/la-reinita.jpg" alt="La Reinita, smash con panceta y topping de reina pepiada" loading="lazy"></figure>
+    <div class="split__pic reveal"><figure class="ph ph--white" style="inset:0 8% 8% 0;transform:rotate(-3deg)"><img src="img/dishes/tijuana-cartel.jpg" alt="Tijuana, doble smash con panceta y polvo de Tijuana" loading="lazy"></figure>
       <figure class="ph" style="width:38%;aspect-ratio:1;right:0;bottom:0;transform:rotate(5deg)"><img src="img/dishes/la-puerquita.jpg" alt="La Puerquita, doble smash con pulled pork" loading="lazy"></figure></div>
     <div>
       <p class="kicker reveal">Burger del mes 👑</p>
-      <h2 class="sec__title reveal">La <em>Reinita</em></h2>
-      <p class="reveal" style="font-size:1.15rem;max-width:30em">Una reina con mucho carácter y sabor venezolano: carne smash jugosa, cheddar bien fundido, panceta crujiente, nuestra salsa ajonesa y la auténtica protagonista, el topping de reina pepiada, con pollo deshilachado, aguacate, cebolla morada, cilantro y una mezcla cremosa irresistible.</p>
-      <p class="reveal" style="font-weight:800;margin-top:10px">La Reinita no viene a participar, viene a reinar.</p>
+      <h2 class="sec__title reveal"><em>Tijuana</em></h2>
+      <p class="reveal" style="font-size:1.15rem;max-width:30em">Doble carne smash, mayonesa de Tijuana, salsa BBQ de Tijuana, polvo de Tijuana y panceta. Una burger con mucho carácter y un toque de México, por 19,50 €.</p>
+      <p class="reveal" style="font-weight:800;margin-top:10px">Solo este mes: pídela antes de que se acabe.</p>
       <div class="btnrow reveal" style="margin-top:26px">
-        <button class="btn btn--solid" type="button" data-add="hamburguesas|La Reinita">Añadir a mi pedido +</button>
-        <a class="btn" href="https://www.instagram.com/p/DfaM2nTjbD5/" target="_blank" rel="noopener">Verla en Instagram ↗</a></div>
-      <p class="fine reveal" style="margin-top:12px;opacity:.75">Y La Puerquita se queda en la carta como novedad.</p>
+        <button class="btn btn--solid" type="button" data-add="hamburguesas|Tijuana">Añadir a mi pedido +</button></div>
     </div>
   </div>
 </section>
@@ -700,7 +698,7 @@ def galeria():
            ('desayuno-revuelto.jpg', 'Desayuno con pasión', 'Huevos revueltos con tomate, tostada y hummus de remolacha')]
     d = ''.join(f'<figure class="mi reveal"><img src="img/{f}" alt="{alt}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, c, alt in des)
     a = ''.join(f'<figure class="mi reveal"><img src="img/{f}" alt="{alt}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, c, alt in ig)
-    bur = [('la-reinita', 'La Reinita'), ('la-dori', 'La Dori'), ('la-triplona', 'La Triplona'), ('furia-de-pollo', 'Furia de Pollo'), ('la-matru', 'La Matru'),
+    bur = [('tijuana', 'Tijuana'), ('la-dori', 'La Dori'), ('la-triplona', 'La Triplona'), ('furia-de-pollo', 'Furia de Pollo'), ('la-matru', 'La Matru'),
            ('la-cabrona', 'La Cabrona'), ('la-golosa', 'La Golosa'), ('hot-gordita', 'Hot Gordita'), ('me-derrito', 'Me Derrito'), ('tarta-lotus', 'La Lotus'), ('doble-dosis', 'Doble Dosis'), ('dulce-y-verde', 'Dulce y Verde'), ('gordi-deluxe', 'Gordi Deluxe'), ('picantona', 'Picantona'), ('chickenesa', 'Chickenesa'), ('la-picosita', 'La Picosita')]
 
     stk = [('hola', '¡Hola!'), ('marchando', '¡Marchando!'), ('buenos-dias', 'Buenos días'), ('esta-pica', '¡Esta pica!'), ('nam', 'Ñam'), ('gracias', 'Gracias'), ('hambre', 'Tengo hambre'), ('a-comer', '¡A comer!')]
