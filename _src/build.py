@@ -288,7 +288,9 @@ FAQ_HOME_HTML = chr(10).join(f'      <details class="reveal"><summary>{q}</summa
 
 def home():
     marq = ''.join(f'<span>{t}</span><i>✶</i>' for t in ['Smash burgers', 'Desayunos', 'Picoteo', 'Tostadas', 'Hot dogs', 'Pancakes', 'Tartas de queso', 'Matcha', 'Café de especialidad'])
-    return f'''<section class="hero">
+    item = '<span>👑 Burger del mes: <b>Tijuana</b></span><i>✶</i><span>Doble smash con panceta</span><i>✶</i><span>19,50 €</span><i>✶</i><span>Pídela ya</span><i>✶</i>'
+    newbar = f'<a class="newbar" href="carta.html#hamburguesas" aria-label="Nueva burger del mes: Tijuana, 19,50 euros. Ver en la carta"><div class="newbar__track" aria-hidden="true">{item * 4}</div></a>'
+    return newbar + f'''<section class="hero">
   <div class="hero__copy">
     <p class="eyebrow"><span class="dot"></span><span id="openStatus">Hamburguesería · Ordizia</span></p>
     <h1 class="sr-only">Alma Burger: hamburguesas y desayunos en Ordizia</h1>
@@ -306,6 +308,7 @@ def home():
     <div class="blob"></div>
     <figure class="hero__photo hero__photo--white"><img src="img/dishes/tijuana.jpg" alt="Tijuana, la burger del mes: doble smash con panceta y polvo de Tijuana" fetchpriority="high"><a class="hero__tag" href="carta.html#hamburguesas">Burger del mes · Tijuana</a></figure>
     <figure class="hero__photo hero__photo--b"><img src="img/tostada.jpg" alt="Tostada de salmón, aguacate y hummus de remolacha"><a class="hero__tag hero__tag--b" href="desayunos.html">Desayunos · hasta las 12:00</a></figure>
+    <a class="newstk" href="carta.html#hamburguesas" aria-label="Nueva burger del mes: Tijuana"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ2" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96"/><text><textPath href="#circ2" font-size="17" font-weight="800" textLength="455" lengthAdjust="spacing">NUEVA · BURGER DEL MES · TIJUANA · </textPath></text></svg><b>19,50€</b></a>
     <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="96"/><text><textPath href="#circ" font-size="17" font-weight="800" textLength="440" lengthAdjust="spacing">HAMBURGUESAS · DESAYUNOS · ALMA · </textPath></text><text x="100" y="118" text-anchor="middle" font-size="62" font-family="Bagel Fat One">✶</text></svg>
   </div>
   <div class="heroline" aria-hidden="true">{walker(112, 22)}</div>

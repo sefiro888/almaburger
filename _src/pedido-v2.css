@@ -1491,3 +1491,22 @@ body:has(.ckbar.on) .mtalk{opacity:0;visibility:hidden}
 .visit__photo{margin:0;border:4px solid var(--cream);border-radius:30px;overflow:hidden;box-shadow:8px 8px 0 var(--dark-pop);background:var(--cream)}
 .visit__photo img{display:block;width:100%;height:auto}
 .visit__photo figcaption{padding:10px 16px;font-weight:700;color:var(--ink);text-align:center}
+
+/* Anuncio de la burger del mes en el inicio: banda superior y pegatina sobre la foto */
+.newbar{display:block;margin-top:66px;background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;text-decoration:none;border-bottom:4px solid var(--cream);box-shadow:0 4px 0 var(--ink);position:relative;z-index:3}
+.newbar__track{display:inline-flex;gap:22px;padding:11px 0;animation:newbar 38s linear infinite;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;font-weight:800;will-change:transform}
+.newbar__track span,.newbar__track i{flex:none}
+.newbar__track i{font-style:normal;opacity:.7}
+.newbar__track b{background:var(--cream);color:var(--ink);padding:1px 10px;border-radius:999px;margin-left:4px}
+.newbar:hover .newbar__track{animation-play-state:paused}
+@keyframes newbar{to{transform:translateX(-25%)}}
+.newbar + .hero{padding-top:40px;min-height:calc(100svh - 110px)}
+.newstk{position:absolute;z-index:6;width:28%;max-width:160px;right:-7%;top:27%;display:grid;place-items:center;text-decoration:none;filter:drop-shadow(3px 4px 0 var(--ink));transform:rotate(-8deg);transition:transform .2s}
+.newstk:hover{transform:rotate(0) scale(1.06)}
+.newstk svg{grid-area:1/1;width:100%;animation:spin 14s linear infinite reverse}
+.newstk circle{fill:var(--cream);stroke:var(--ink);stroke-width:5}
+.newstk text{fill:var(--ink);font-family:var(--display)}
+.newstk b{grid-area:1/1;position:relative;z-index:1;text-align:center;font-family:var(--display);font-size:clamp(1.1rem,2.6vw,1.7rem);color:var(--ink);line-height:1}
+.newstk b::before{content:'NUEVA';display:block;font-size:.5em;letter-spacing:.12em;opacity:.7;margin-bottom:2px;text-align:center}
+@media (max-width:980px){.newbar{margin-top:56px}.newbar + .hero{padding-top:28px}}
+@media (max-width:600px){.newbar__track{font-size:.9rem;padding:9px 0}.newstk{width:30%;right:-3%;top:27%}}

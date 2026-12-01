@@ -376,6 +376,8 @@ TXT = {
 
 # ---------------------------------------------------------------- atributos
 ATTR = {
+    'Nueva burger del mes: Tijuana, 19,50 euros. Ver en la carta': 'Hilabeteko burger berria: Tijuana, 19,50 euro. Ikusi kartan',
+    'Nueva burger del mes: Tijuana': 'Hilabeteko burger berria: Tijuana',
     'Página no encontrada': 'Orria ez da aurkitu',
     'ALMA Burger & Breakfast: hamburguesas y desayunos en Ordizia': 'ALMA Burger & Breakfast: hanburgesak eta gosariak Ordizian',
     'ALMA Burger & Breakfast, inicio': 'ALMA Burger & Breakfast, hasiera',
@@ -528,6 +530,10 @@ RAW = [
     ('>WhatsApp</a> o pásate por el local.</p>', '>WhatsAppez</a> edo pasa zaitez lokaletik.</p>'),
     ('>¿No sabes qué pedir? <', '>Ez dakizu zer eskatu? <'),
     ('>Horario del local <small id="todayLabel"', '>Lokalaren ordutegia <small id="todayLabel"'),
+    ('<span>👑 Burger del mes: <b>Tijuana</b></span>', '<span>👑 Hilabeteko burgerra: <b>Tijuana</b></span>'),
+    ('<span>Doble smash con panceta</span>', '<span>Smash bikoitza hirugiharrarekin</span>'),
+    ('<span>Pídela ya</span>', '<span>Eskatu orain</span>'),
+    ('>NUEVA · BURGER DEL MES · TIJUANA · <', '>BERRIA · HILABETEKO BURGERRA · TIJUANA · <'),
     ('>HAMBURGUESAS · DESAYUNOS · ALMA · <', '>HANBURGESAK · GOSARIAK · ALMA · <'),
     ('>ALMA · TODO LO QUE SOMOS · EN CADA BOCADO · <', '>ALMA · GAREN GUZTIA · AHOKADA BAKOITZEAN · <'),
     ('>Pulsa <b>+</b> en cualquier plato de la carta.<', '>Sakatu <b>+</b> kartako edozein plateretan.<'),
